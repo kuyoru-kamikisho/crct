@@ -91,7 +91,7 @@ const app_main = {
         const motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
         const isPointerFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
         if (motionOk) {
-          import("./assets/global/js-effects/sakura-float.js")
+          import("./assets/global/js-effects/snow-float.js")
         }
         if (isPointerFine) {
           this.showCursor = true
