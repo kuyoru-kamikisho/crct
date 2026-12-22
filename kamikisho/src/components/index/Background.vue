@@ -37,7 +37,7 @@ export default {
 }
 
 .k-black-cover {
-  background-color: rgba(0, 0, 0, 0.2);
+  background-color: rgba(0, 0, 0, 0);
   position: fixed;
   top: 0;
   left: 0;
