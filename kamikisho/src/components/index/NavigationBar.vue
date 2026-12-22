@@ -1,6 +1,6 @@
 <template>
   <div id="NavigationBar">
-    <v-app-bar short class="px-4" tile app clipped-left fade-img-on-scroll dark color="rgb(31 30 33 / 92%)">
+    <v-app-bar short class="px-4" tile app clipped-left fade-img-on-scroll color="rgb(251 251 251 / 92%)">
 
       <v-app-bar-nav-icon @click="homepageExCommit">
         <img class="k-nav-icon k-absolute k-cursor-pointer k-nav-img k-z-index-1"
