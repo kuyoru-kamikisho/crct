@@ -1,31 +1,19 @@
 <template>
   <div id="home">
-    <video autoplay loop muted class="k-img-cov">
-      <source src="@/assets/index/video/ngnl-shuubi.mp4" type="video/webm" />
-    </video>
+    <div class="k-img-cov" :style="{ backgroundImage: `url(${bgImage})` }" aria-hidden="true"></div>
     <div class="k-black-cover"></div>
   </div>
 </template>
 
 <script>
+import bgImage from "@/assets/index/homepage/fuyugirl.jpg";
+
 export default {
   name: "Background",
   data: () => ({
-    load: false
+    bgImage,
   }),
-  methods: {
-    _isMobile() {
-      let flag = navigator.userAgent.match(/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i);
-      return flag;
-    },
-  },
-  beforeMount() {
-    if (this._isMobile())
-      this.$data.load = false
-    else
-      this.$data.load = false
-  }
-}
+};
 </script>
 
 <style scoped lang="less">
@@ -34,23 +22,28 @@ export default {
 }
 
 .k-img-cov {
-  min-width: 100%;
-  min-height: 100%;
-  object-fit: contain;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 0;
-}
-
-.k-black-cover {
-  background-color: rgba(0, 0, 0, 0.7);
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+  background-color: #0d1520;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.k-black-cover {
+  background-color: rgba(0, 0, 0, 0);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
   z-index: 0;
 }
 </style>

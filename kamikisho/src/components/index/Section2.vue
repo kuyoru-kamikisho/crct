@@ -10,7 +10,7 @@
         <span v-text="topic.title"></span>
       </a>
 
-      <v-sheet color="rgb(27 23 32 / 80%)" class="k-items">
+      <v-sheet color="rgb(255 255 255 / 45%)" class="k-items">
         <a class="k-display-inline-block k-relative k-a-hover" v-for="(sl,i) in topic.List" :href="sl.link" :key="i">
           <div class="k-div k-display-inline-block k-relative my-2">
             <p class="k-absolute k-left-0 k-top-0 k-p k-p-common"></p>
@@ -225,10 +225,12 @@ a {
   overflow: hidden;
   word-break: keep-all;
   height: 18px;
+  font-weight: 500;
+  background-color: #f1eded21;
 }
 
 .k-link-text {
-  color: #f1eded;
+  color: #242222;
   margin: 0;
   font-family: PingFang SC, HarmonyOS_Medium, Helvetica Neue, Microsoft YaHei, sans-serif, '汉仪文黑-85W';
   transition: color .3s ease, margin-left .3s ease;
