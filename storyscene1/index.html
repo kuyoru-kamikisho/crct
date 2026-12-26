@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雪谷圣诞问卷 · 奇波们的秘密榜单</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="viewport">
+    <div id="game-stage" class="aspect-16-9">
+      <!-- Background & CG Layers -->
+      <div id="bg-layer" class="layer">
+        <img id="bg-img" src="assets/bg/bg_christmas_valley.svg" alt="圣诞雪谷" />
+      </div>
+
+      <div id="cg-layer" class="layer hidden">
+        <img id="cg-img" src="" alt="剧情CG" />
+        <div class="cg-vignette"></div>
+      </div>
+
+      <!-- Ambient Snow & Golden Stardust Canvas -->
+      <canvas id="snow-canvas" class="layer"></canvas>
+
+      <!-- Character Sprites Layer -->
+      <div id="character-layer" class="layer"></div>
+
+      <!-- Screen Flash Effect Layer -->
+      <div id="flash-layer" class="layer"></div>
+
+      <!-- Ranking Reveal Festive Banner -->
+      <div id="rank-banner" class="hidden">
+        <div class="rank-ribbon">
+          <div class="rank-stars">✦ ✧ ✦</div>
+          <div class="rank-badge" id="rank-badge">NO. 1</div>
+          <div class="rank-title" id="rank-title">木兜兜</div>
+          <div class="rank-subtitle" id="rank-subtitle">最受星临者喜爱的奇波 · 冠军</div>
+        </div>
+      </div>
+
+      <!-- Chapter Toast Indicator -->
+      <div id="chapter-toast" class="hidden">
+        <span class="toast-ornament">❄</span>
+        <span id="chapter-toast-text">序幕 · 雪谷圣诞夜</span>
+        <span class="toast-ornament">❄</span>
+      </div>
+
+      <!-- Top-Left Recording & Playback Control Bar -->
+      <div id="hud-hover-zone">
+        <header id="top-controls">
+          <button id="btn-mode" class="ctrl-btn mode-auto" title="切换自动播放 / 手动推进模式 (A)">
+            <span class="status-dot"></span>
+            <span id="mode-label">自动播放</span>
+          </button>
+
+          <button id="btn-speed" class="ctrl-btn" title="切换语速与自动推进节奏">
+            <span>语速:</span>
+            <strong id="speed-label">标准</strong>
+          </button>
+
+          <div class="chapter-menu-wrap">
+            <button id="btn-chapters" class="ctrl-btn" title="章节跳转（方便分段录屏）">
+              <span>章节 ▾</span>
+            </button>
+            <div id="chapter-dropdown" class="dropdown hidden"></div>
+          </div>
+
+          <button id="btn-replay" class="ctrl-btn" title="从头重播剧情">重播</button>
+
+          <button id="btn-log" class="ctrl-btn" title="查看对话回顾 (L)">回顾</button>
+
+          <div class="audio-ctrl">
+            <button id="btn-mute" class="ctrl-btn icon-btn" title="静音 / 取消静音 (M)">🔊</button>
+            <input id="volume-slider" type="range" min="0" max="100" value="85" title="音量调节" />
+          </div>
+
+          <button id="btn-hide-ui" class="ctrl-btn icon-btn" title="隐藏对话框与界面 (H)">👁</button>
+          <button id="btn-fullscreen" class="ctrl-btn icon-btn" title="全屏显示 (F)">⛶</button>
+        </header>
+      </div>
+
+      <!-- Manual Mode Choice Overlay -->
+      <div id="choice-overlay" class="hidden">
+        <div class="choice-card">
+          <div class="choice-header">
+            <span class="choice-star">✦</span>
+            <span id="choice-prompt">做出你的选择</span>
+            <span class="choice-star">✦</span>
+          </div>
+          <div id="choice-list" class="choice-list"></div>
+        </div>
+      </div>
+
+      <!-- Storybook Galgame Dialogue Box -->
+      <section id="dialogue-container" class="hidden">
+        <div id="speaker-badge" class="hidden">
+          <span id="speaker-name">浮蝶</span>
+          <span id="speaker-title">轻盈的信使奇波</span>
+        </div>
+        <div id="dialogue-box">
+          <div class="box-corner tl">✦</div>
+          <div class="box-corner tr">✦</div>
+          <div class="box-corner bl">✦</div>
+          <div class="box-corner br">✦</div>
+          <div id="dialogue-text"></div>
+          <div class="dialogue-footer">
+            <span id="progress-indicator">1 / 40</span>
+            <span id="next-indicator" class="hidden">❄</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- History Backlog Modal -->
+      <div id="backlog-modal" class="modal hidden">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h3>❄ 对话回顾</h3>
+            <button id="btn-close-log" class="ctrl-btn">关闭</button>
+          </div>
+          <div id="backlog-list" class="backlog-list"></div>
+        </div>
+      </div>
+
+      <!-- Opening Title Screen (Clean Recording Entry Point) -->
+      <div id="title-screen">
+        <div class="title-backdrop"></div>
+        <div class="title-content">
+          <div class="title-eyebrow">❄ CHRISTMAS VALLEY SPECIAL · VISUAL NOVEL ❄</div>
+          <h1 class="main-title">雪谷圣诞问卷</h1>
+          <p class="sub-title">《星临者最喜欢的奇波是哪几个？》</p>
+
+          <div class="title-cast-preview">
+            <img src="assets/characters/浮蝶_letter.png" alt="浮蝶" class="preview-kibo k1" />
+            <img src="assets/characters/木兜兜_teary_blush.png" alt="木兜兜" class="preview-kibo k2" />
+            <img src="assets/characters/幻蝶_smug.png" alt="幻蝶" class="preview-kibo k3" />
+          </div>
+
+          <div class="title-mode-switch">
+            <button id="start-mode-auto" class="mode-pill active" data-mode="auto">
+              ✦ 自动播放模式（推荐录屏）
+            </button>
+            <button id="start-mode-manual" class="mode-pill" data-mode="manual">
+              ✧ 手动互动模式（含对话选项）
+            </button>
+          </div>
+
+          <button id="btn-start" class="start-cta">
+            <span class="cta-glow"></span>
+            <span>✨ 开始演出</span>
+          </button>
+
+          <p class="recording-tip">提示：可先按 F11 或点击右上角进入全屏，再开启录屏并点击「开始演出」。自动模式下左上角控制栏会自动淡出。</p>
+        </div>
+      </div>
+
+      <!-- Ending Curtain Overlay -->
+      <div id="ending-overlay" class="hidden">
+        <div class="ending-card">
+          <div class="ending-ornament">✦ ❄ ✦</div>
+          <h2 class="ending-title">Merry Christmas</h2>
+          <p class="ending-subtitle">愿星光与每一只奇波的笑颜，温暖这个冬夜</p>
+          <div class="ending-actions">
+            <button id="btn-end-replay-auto" class="start-cta small">✨ 自动模式再看一遍</button>
+            <button id="btn-end-replay-manual" class="mode-pill">✧ 切换手动模式体验选项分支</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/engine.js"></script>
+</body>
+</html>

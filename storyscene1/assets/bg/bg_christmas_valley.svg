@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <!-- Deep enchanting Christmas twilight sky -->
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1536"/>
+      <stop offset="32%" stop-color="#172c5e"/>
+      <stop offset="62%" stop-color="#2c4884"/>
+      <stop offset="86%" stop-color="#5d72a6"/>
+      <stop offset="100%" stop-color="#9fb4d8"/>
+    </linearGradient>
+
+    <!-- Magical winter aurora ribbons -->
+    <linearGradient id="aurora1" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#55e8ff" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#6ff2d8" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#9e8cff" stop-opacity="0.28"/>
+      <stop offset="82%" stop-color="#ffd585" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#ffd585" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="aurora2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7eb6ff" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#7df5e6" stop-opacity="0.24"/>
+      <stop offset="70%" stop-color="#ffbae0" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#ffbae0" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Moon glow -->
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff9e2" stop-opacity="0.95"/>
+      <stop offset="25%" stop-color="#ffe9b0" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#9cc6ff" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#9cc6ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Warm Christmas lantern / fairy light glow -->
+    <radialGradient id="warmLamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8d6" stop-opacity="1"/>
+      <stop offset="28%" stop-color="#ffd06b" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#ff9838" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ff9838" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Snow slopes -->
+    <linearGradient id="farMtn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c98c9"/>
+      <stop offset="100%" stop-color="#3b5385"/>
+    </linearGradient>
+    <linearGradient id="midHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbe9ff"/>
+      <stop offset="55%" stop-color="#a8c3e8"/>
+      <stop offset="100%" stop-color="#6d8ab8"/>
+    </linearGradient>
+    <linearGradient id="snowGround" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef5ff"/>
+      <stop offset="35%" stop-color="#d8e7fb"/>
+      <stop offset="75%" stop-color="#b6cde9"/>
+      <stop offset="100%" stop-color="#8da7cc"/>
+    </linearGradient>
+    <radialGradient id="clearingGlow" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#fff5dc" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#d7e8ff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#7b9bc9" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Pine tree gradients -->
+    <linearGradient id="pineDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#20455e"/>
+      <stop offset="100%" stop-color="#0f253b"/>
+    </linearGradient>
+    <linearGradient id="pineMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#295a6e"/>
+      <stop offset="100%" stop-color="#143247"/>
+    </linearGradient>
+    <linearGradient id="pineSnow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7fbff"/>
+      <stop offset="100%" stop-color="#c3daf5"/>
+    </linearGradient>
+
+    <filter id="blurSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="blurMid" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="glowSmall" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 1. Sky -->
+  <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+
+  <!-- 2. Winter Aurora Ribbons -->
+  <path d="M-80 310 Q 320 110, 740 230 T 1540 160 T 2040 260 L 2040 420 Q 1520 310, 1080 390 T 300 320 T -80 460 Z" fill="url(#aurora1)" filter="url(#blurSoft)"/>
+  <path d="M-40 200 Q 480 280, 960 150 T 1960 220 L 1960 310 Q 1440 240, 980 270 T -40 310 Z" fill="url(#aurora2)" filter="url(#blurSoft)"/>
+
+  <!-- 3. Starfield -->
+  <g fill="#fff8de" opacity="0.9">
+    <circle cx="140" cy="95" r="2.2"/><circle cx="290" cy="140" r="1.5"/><circle cx="430" cy="70" r="2.5"/>
+    <circle cx="580" cy="120" r="1.6"/><circle cx="710" cy="85" r="2.0"/><circle cx="845" cy="145" r="1.5"/>
+    <circle cx="1010" cy="68" r="2.4"/><circle cx="1140" cy="130" r="1.7"/><circle cx="1290" cy="82" r="2.2"/>
+    <circle cx="1460" cy="115" r="1.6"/><circle cx="1630" cy="74" r="2.6"/><circle cx="1780" cy="138" r="1.8"/>
+    <circle cx="215" cy="230" r="1.4"/><circle cx="515" cy="205" r="1.8"/><circle cx="890" cy="215" r="1.4"/>
+    <circle cx="1220" cy="210" r="2.0"/><circle cx="1555" cy="225" r="1.5"/><circle cx="1835" cy="210" r="2.1"/>
+  </g>
+  <!-- Four-point twinkling stars -->
+  <g fill="#fff9e6" filter="url(#glowSmall)">
+    <path d="M430 56 L433 67 L444 70 L433 73 L430 84 L427 73 L416 70 L427 67 Z"/>
+    <path d="M1290 66 L1293 79 L1306 82 L1293 85 L1290 98 L1287 85 L1274 82 L1287 79 Z"/>
+    <path d="M1630 58 L1633 71 L1646 74 L1633 77 L1630 90 L1627 77 L1614 74 L1627 71 Z"/>
+  </g>
+
+  <!-- 4. Glowing Winter Moon -->
+  <circle cx="1390" cy="215" r="210" fill="url(#moonGlow)"/>
+  <circle cx="1390" cy="215" r="54" fill="#fff9e6" opacity="0.96"/>
+  <circle cx="1374" cy="202" r="14" fill="#f3e4bc" opacity="0.35"/>
+
+  <!-- 5. Distant Crystalline Snowy Mountain Peaks -->
+  <path d="M0 640 L180 410 L340 520 L550 345 L770 515 L990 380 L1180 495 L1420 330 L1660 485 L1820 390 L1920 470 L1920 750 L0 750 Z" fill="url(#farMtn)" opacity="0.72"/>
+  <!-- Snow caps highlight -->
+  <path d="M550 345 L625 410 L585 415 L550 390 L510 420 L485 405 Z" fill="#e8f3ff" opacity="0.65"/>
+  <path d="M1420 330 L1495 395 L1450 400 L1420 375 L1380 408 L1350 390 Z" fill="#f0f7ff" opacity="0.7"/>
+  <path d="M990 380 L1050 432 L1010 435 L990 416 L955 436 L935 424 Z" fill="#e4f0ff" opacity="0.55"/>
+
+  <!-- 6. Midground Valley Hills & Distant Pine Forest -->
+  <path d="M0 620 Q 340 530, 740 605 T 1460 580 T 1920 630 L 1920 820 L 0 820 Z" fill="url(#midHill)"/>
+
+  <!-- Distant small valley pines -->
+  <g fill="#2d4c73" opacity="0.55">
+    <polygon points="410,605 445,515 480,605"/><polygon points="455,610 488,530 520,610"/>
+    <polygon points="560,615 588,548 616,615"/><polygon points="620,620 644,565 668,620"/>
+    <polygon points="1240,615 1268,550 1296,615"/><polygon points="1305,610 1340,525 1375,610"/>
+    <polygon points="1410,605 1448,510 1486,605"/><polygon points="1505,612 1538,535 1571,612"/>
+  </g>
+
+  <!-- Distant cozy cabin glow in the valley -->
+  <g opacity="0.88">
+    <ellipse cx="1065" cy="598" rx="75" ry="38" fill="url(#warmLamp)" opacity="0.5"/>
+    <rect x="1046" y="582" width="38" height="24" rx="2" fill="#3a2f4d"/>
+    <polygon points="1038,584 1065,564 1092,584" fill="#eef6ff"/>
+    <rect x="1055" y="590" width="8" height="9" rx="1" fill="#ffe28a" filter="url(#glowSmall)"/>
+    <rect x="1068" y="590" width="8" height="9" rx="1" fill="#ffe28a" filter="url(#glowSmall)"/>
+  </g>
+
+  <!-- 7. Wide Open Snowy Clearing Foreground (Stage Floor for Kibos) -->
+  <path d="M0 680 Q 480 610, 960 645 T 1920 670 L 1920 1080 L 0 1080 Z" fill="url(#snowGround)"/>
+  <ellipse cx="960" cy="830" rx="780" ry="210" fill="url(#clearingGlow)"/>
+
+  <!-- Soft snow drift contour lines -->
+  <path d="M180 860 Q 620 795, 1180 835 T 1820 820" fill="none" stroke="#ffffff" stroke-width="5" stroke-opacity="0.45"/>
+  <path d="M-40 960 Q 520 900, 1080 940 T 1960 915" fill="none" stroke="#ffffff" stroke-width="6" stroke-opacity="0.35"/>
+
+  <!-- 8. Festive Wooden Christmas Lantern Posts (Mid-Left & Mid-Right) -->
+  <!-- Left Lantern -->
+  <g transform="translate(365, 535)">
+    <rect x="-7" y="40" width="14" height="175" rx="4" fill="#4f362c"/>
+    <rect x="-7" y="42" width="48" height="10" rx="4" fill="#4f362c"/>
+    <path d="M-12 42 Q 16 32, 42 42" fill="none" stroke="#f5f9ff" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="34" cy="72" r="95" fill="url(#warmLamp)" opacity="0.65"/>
+    <rect x="23" y="58" width="22" height="28" rx="5" fill="#fff2b5" stroke="#5e3e28" stroke-width="3" filter="url(#glowSmall)"/>
+    <polygon points="19,59 34,47 49,59" fill="#5e3e28"/>
+    <ellipse cx="0" cy="212" rx="34" ry="9" fill="#b4cce8" opacity="0.6"/>
+  </g>
+  <!-- Right Lantern -->
+  <g transform="translate(1545, 540)">
+    <rect x="-7" y="40" width="14" height="170" rx="4" fill="#4f362c"/>
+    <rect x="-41" y="42" width="48" height="10" rx="4" fill="#4f362c"/>
+    <path d="M-42 42 Q -16 32, 12 42" fill="none" stroke="#f5f9ff" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="-34" cy="72" r="95" fill="url(#warmLamp)" opacity="0.65"/>
+    <rect x="-45" y="58" width="22" height="28" rx="5" fill="#fff2b5" stroke="#5e3e28" stroke-width="3" filter="url(#glowSmall)"/>
+    <polygon points="-49,59 -34,47 -19,59" fill="#5e3e28"/>
+    <ellipse cx="0" cy="208" rx="34" ry="9" fill="#b4cce8" opacity="0.6"/>
+  </g>
+
+  <!-- 9. Framing Left Christmas Pine Trees with Snow, Ornaments & Warm Fairy Lights -->
+  <g id="leftTreeBack" transform="translate(215, 290)">
+    <polygon points="0,0 -130,220 130,220" fill="url(#pineDark)"/>
+    <polygon points="0,120 -165,360 165,360" fill="url(#pineDark)"/>
+    <polygon points="0,240 -195,480 195,480" fill="url(#pineDark)"/>
+    <path d="M0,0 L-48,80 Q0,98 48,80 Z" fill="url(#pineSnow)"/>
+    <path d="M-95,180 Q0,215 95,180 L118,218 Q0,235 -118,218 Z" fill="url(#pineSnow)" opacity="0.9"/>
+    <path d="M-135,320 Q0,355 135,320 L158,360 Q0,378 -158,360 Z" fill="url(#pineSnow)" opacity="0.88"/>
+  </g>
+  <g id="leftTreeFront" transform="translate(55, 160)">
+    <polygon points="0,0 -165,280 165,280" fill="url(#pineMid)"/>
+    <polygon points="0,150 -215,470 215,470" fill="url(#pineMid)"/>
+    <polygon points="0,320 -260,670 260,670" fill="url(#pineMid)"/>
+    <!-- Snow caps -->
+    <path d="M0,0 L-62,108 Q0,132 62,108 Z" fill="url(#pineSnow)"/>
+    <path d="M-125,235 Q0,275 125,235 L155,282 Q0,305 -155,282 Z" fill="url(#pineSnow)"/>
+    <path d="M-175,420 Q0,468 175,420 L205,472 Q0,502 -205,472 Z" fill="url(#pineSnow)"/>
+    <!-- Golden garland & fairy lights -->
+    <path d="M-75,185 Q10,230 95,195" fill="none" stroke="#ffd87d" stroke-width="4" opacity="0.85"/>
+    <path d="M-120,350 Q15,415 145,365" fill="none" stroke="#ffd87d" stroke-width="5" opacity="0.85"/>
+    <path d="M-165,530 Q20,605 185,545" fill="none" stroke="#ffd87d" stroke-width="5" opacity="0.85"/>
+    <!-- Ornaments & glowing lights -->
+    <g filter="url(#glowSmall)">
+      <circle cx="-45" cy="205" r="10" fill="#ff5d6c"/>
+      <circle cx="48" cy="212" r="11" fill="#ffd96b"/>
+      <circle cx="-80" cy="382" r="12" fill="#7cd9ff"/>
+      <circle cx="22" cy="398" r="13" fill="#ff5d6c"/>
+      <circle cx="110" cy="385" r="11" fill="#ffe180"/>
+      <circle cx="-105" cy="565" r="13" fill="#ffe180"/>
+      <circle cx="40" cy="585" r="14" fill="#ff5d6c"/>
+      <circle cx="135" cy="568" r="12" fill="#7cd9ff"/>
+    </g>
+    <!-- Soft golden light halos -->
+    <circle cx="48" cy="212" r="46" fill="url(#warmLamp)" opacity="0.5"/>
+    <circle cx="110" cy="385" r="55" fill="url(#warmLamp)" opacity="0.55"/>
+    <circle cx="-105" cy="565" r="58" fill="url(#warmLamp)" opacity="0.5"/>
+  </g>
+
+  <!-- 10. Framing Right Christmas Pine Trees with Snow, Ornaments & Warm Fairy Lights -->
+  <g id="rightTreeBack" transform="translate(1700, 275)">
+    <polygon points="0,0 -135,235 135,235" fill="url(#pineDark)"/>
+    <polygon points="0,125 -170,375 170,375" fill="url(#pineDark)"/>
+    <polygon points="0,250 -205,500 205,500" fill="url(#pineDark)"/>
+    <path d="M0,0 L-50,84 Q0,104 50,84 Z" fill="url(#pineSnow)"/>
+    <path d="M-100,192 Q0,228 100,192 L124,232 Q0,252 -124,232 Z" fill="url(#pineSnow)" opacity="0.9"/>
+    <path d="M-142,332 Q0,370 142,332 L164,374 Q0,394 -164,374 Z" fill="url(#pineSnow)" opacity="0.88"/>
+  </g>
+  <g id="rightTreeFront" transform="translate(1865, 145)">
+    <polygon points="0,0 -170,290 170,290" fill="url(#pineMid)"/>
+    <polygon points="0,155 -220,485 220,485" fill="url(#pineMid)"/>
+    <polygon points="0,330 -265,685 265,685" fill="url(#pineMid)"/>
+    <path d="M0,0 L-64,112 Q0,136 64,112 Z" fill="url(#pineSnow)"/>
+    <path d="M-130,242 Q0,284 130,242 L160,290 Q0,316 -160,290 Z" fill="url(#pineSnow)"/>
+    <path d="M-180,435 Q0,484 180,435 L210,486 Q0,518 -210,486 Z" fill="url(#pineSnow)"/>
+    <path d="M-95,195 Q-10,238 80,195" fill="none" stroke="#ffd87d" stroke-width="4" opacity="0.85"/>
+    <path d="M-145,368 Q-15,428 120,360" fill="none" stroke="#ffd87d" stroke-width="5" opacity="0.85"/>
+    <path d="M-185,548 Q-20,620 165,540" fill="none" stroke="#ffd87d" stroke-width="5" opacity="0.85"/>
+    <g filter="url(#glowSmall)">
+      <circle cx="-55" cy="215" r="11" fill="#ffe180"/>
+      <circle cx="38" cy="208" r="10" fill="#ff5d6c"/>
+      <circle cx="-112" cy="390" r="12" fill="#ff5d6c"/>
+      <circle cx="-20" cy="406" r="12" fill="#ffe180"/>
+      <circle cx="85" cy="382" r="12" fill="#7cd9ff"/>
+      <circle cx="-138" cy="575" r="13" fill="#7cd9ff"/>
+      <circle cx="-35" cy="592" r="14" fill="#ffe180"/>
+    </g>
+    <circle cx="-55" cy="215" r="50" fill="url(#warmLamp)" opacity="0.55"/>
+    <circle cx="-20" cy="406" r="55" fill="url(#warmLamp)" opacity="0.5"/>
+    <circle cx="-35" cy="592" r="60" fill="url(#warmLamp)" opacity="0.55"/>
+  </g>
+
+  <!-- 11. Dreamy Warm Foreground Bokeh Orbs -->
+  <g filter="url(#blurMid)" opacity="0.45">
+    <circle cx="240" cy="180" r="24" fill="#ffdf8a"/>
+    <circle cx="1690" cy="220" r="28" fill="#ffe59e"/>
+    <circle cx="480" cy="310" r="16" fill="#9ee5ff"/>
+    <circle cx="1450" cy="330" r="18" fill="#ffd187"/>
+    <circle cx="160" cy="790" r="32" fill="#ffe399"/>
+    <circle cx="1770" cy="780" r="34" fill="#ffe399"/>
+  </g>
+</svg>
