@@ -7,42 +7,23 @@
           src="../../assets/index/homepage/sitebar-icon.png" />
       </v-app-bar-nav-icon>
 
-      <v-tabs show-arrows background-color="transparent" color="red accent-3" centered center-active align-with-title>
+      <v-tabs :value="activeTab" show-arrows background-color="transparent" color="red accent-3" right align-with-title>
         <v-tab @click="navCommit(0)">
           首页
         </v-tab>
-        <v-tab @click="navCommit(1)">
-          <v-icon color="purple accent-3">
-            {{ icons.languageXaml }}
-          </v-icon>
-          规则与流程
+
+        <v-tab @click="goSpectrum">
+          声之形
         </v-tab>
-        <v-tab @click="navCommit(2)">
-          <v-icon color="amber darken-1">
-            {{ icons.percent }}
-          </v-icon>
-          定价
-        </v-tab>
-        <v-tab @click="navCommit(3)">
-          往期作品
-        </v-tab>
+
         <v-tab href="https://www.pixiv.net/users/17723835">
           Pixiv
         </v-tab>
-        <v-tab href="https://twitter.com/kuyoru_illust">
-          <v-icon color="primary">
-            {{ icons.twitter }}
-          </v-icon>
-          Twitter
+        <v-tab href="https://x.com/kuyoru_illust">
+          x.com
         </v-tab>
         <v-tab href="https://space.bilibili.com/85638760">
           Bilibili
-        </v-tab>
-        <v-tab @click="navCommit(4)">
-          <v-icon color="red accent-3">
-            {{ icons.coffee }}
-          </v-icon>
-          排单
         </v-tab>
       </v-tabs>
     </v-app-bar>
@@ -68,14 +49,30 @@ export default {
       coffee: mdiCoffee,
     },
   }),
+  computed: {
+    activeTab() {
+      return this.$route && this.$route.path === '/spectrum' ? 1 : 0
+    },
+  },
   methods: {
     navCommit(n) {
+      if (this.$route && this.$route.path !== '/') {
+        this.$router.push('/')
+      }
       this.$store.commit({
         type: 'nav',
         navchoose: n
       })
     },
+    goSpectrum() {
+      if (!this.$route || this.$route.path !== '/spectrum') {
+        this.$router.push('/spectrum')
+      }
+    },
     homepageExCommit() {
+      if (this.$route && this.$route.path !== '/') {
+        this.$router.push('/')
+      }
       if (this.$store.state.s2p === true) {
         this.$store.commit('s2p')
       }

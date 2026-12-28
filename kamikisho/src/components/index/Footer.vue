@@ -1,6 +1,5 @@
 <template>
   <v-footer
-      dark
       padless
       color="transparent"
       class="mb-12 mt-16"
@@ -19,13 +18,13 @@
             class="mx-4"
             icon
         >
-          <v-icon color="cyan lighten-5" size="24px">
+          <v-icon color="black" size="24px">
             {{ icon }}
           </v-icon>
         </v-btn>
       </v-card-text>
 
-      <v-card-text class="pt-0 grey--text text--lighten-2" v-html="info"></v-card-text>
+      <v-card-text class="pt-0" v-html="info"></v-card-text>
 
       <v-divider></v-divider>
 
