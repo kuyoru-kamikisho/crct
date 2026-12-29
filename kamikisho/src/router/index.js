@@ -19,12 +19,12 @@ const routes = [
   {
     path: '/',
     name: 'home',
-    component: () => import('@/components/index/HomeView.vue'),
+    component: () => import('@/views/HomeView.vue'),
   },
   {
     path: '/spectrum',
     name: 'spectrum',
-    component: () => import('@/components/spectrum/AudioSpectrum.vue'),
+    component: () => import('@/views/SpectrumView.vue'),
   },
   {
     path: '*',

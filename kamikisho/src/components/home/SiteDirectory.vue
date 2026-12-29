@@ -38,7 +38,7 @@
 import { reportLinkClick } from '@/utils/analytics'
 
 export default {
-  name: "Section2",
+  name: "SiteDirectory",
 
   data: () => ({
     site:

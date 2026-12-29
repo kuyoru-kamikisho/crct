@@ -20,10 +20,10 @@
 </template>
 
 <script>
-import sign from '../../assets/index/homepage/kuyorubadgesign.png'
+import sign from '@/assets/index/homepage/kuyorubadgesign.png'
 
 export default {
-  name: "CentralIcon",
+  name: "SiteLogo",
   computed: {
 
     /**

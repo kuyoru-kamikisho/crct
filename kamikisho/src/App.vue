@@ -3,12 +3,12 @@
 
     <CursorCollimator v-if="showCursor"></CursorCollimator>
 
-    <Background v-if="!isSpectrumRoute"></Background>
+    <SiteBackground v-if="!isSpectrumRoute"></SiteBackground>
 
     <NavigationBar ref="Nav"></NavigationBar>
 
     <transition enter-active-class="k-animated bounceInRight" leave-active-class="k-animated bounceOutRight">
-      <S2Plugin v-if="!isSpectrumRoute && this.$store.state.s2p"></S2Plugin>
+      <DirectoryNav v-if="!isSpectrumRoute && this.$store.state.s2p"></DirectoryNav>
     </transition>
 
     <v-main>
@@ -22,17 +22,17 @@
 
 <script>
 import "./assets/global/css-less/global.less"
-import NavigationBar from "@/components/index/NavigationBar.vue";
-import Background from "@/components/index/Background.vue";
+import NavigationBar from "@/components/layout/NavigationBar.vue";
+import SiteBackground from "@/components/layout/SiteBackground.vue";
 import { reportVisit } from "@/utils/analytics";
 
 const app_main = {
   name: 'App',
   components: {
     NavigationBar,
-    Background,
-    S2Plugin: () => import("@/components/index/S2-Plugin.vue"),
-    CursorCollimator: () => import("@/components/global/CursorCollimator.vue"),
+    SiteBackground,
+    DirectoryNav: () => import("@/components/home/DirectoryNav.vue"),
+    CursorCollimator: () => import("@/components/common/CursorCollimator.vue"),
   },
   data: () => ({
     myInfo: "App.vue",

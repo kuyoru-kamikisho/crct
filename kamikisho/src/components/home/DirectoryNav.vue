@@ -11,7 +11,7 @@
 
 <script>
 export default {
-  name: "S2-Plugin",
+  name: "DirectoryNav",
   data: () => ({
     toh: ['动漫/漫画', 'AI工具', '图片', '工具', '社区', '编程']
   }),
@@ -19,7 +19,7 @@ export default {
 </script>
 
 <style>
-@import "../../assets/global/css-less/font.less";
+@import "@/assets/global/css-less/font.less";
 </style>
 
 <style scoped lang="less">

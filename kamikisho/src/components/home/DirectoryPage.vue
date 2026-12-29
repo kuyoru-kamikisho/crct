@@ -4,19 +4,19 @@
     left: lt,
   }" class="k-absolute k-x-transform-center k-container-ex">
     <SearchBar></SearchBar>
-    <Section2></Section2>
+    <SiteDirectory></SiteDirectory>
   </v-container>
 </template>
 
 <script>
-import SearchBar from "@/components/index/SearchBar.vue";
-import Section2 from "@/components/index/Section2.vue";
+import SearchBar from "@/components/home/SearchBar.vue";
+import SiteDirectory from "@/components/home/SiteDirectory.vue";
 
 export default {
-  name: "ExtraPage",
+  name: "DirectoryPage",
   components: {
     SearchBar,
-    Section2,
+    SiteDirectory,
   },
   methods: {
     rt() {

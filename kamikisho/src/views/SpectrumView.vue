@@ -554,7 +554,7 @@ function drawRoundedTopBar(ctx, x, y, w, h, r) {
 }
 
 export default {
-  name: 'AudioSpectrum',
+  name: 'SpectrumView',
   data() {
     return {
       icons: {

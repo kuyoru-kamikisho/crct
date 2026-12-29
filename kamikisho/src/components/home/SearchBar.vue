@@ -91,10 +91,10 @@
 </template>
 
 <script>
-import baidu from '../../assets/index/homepage/baidu.svg'
-import google from '../../assets/index/homepage/google.svg'
-import bilibili from '../../assets/index/homepage/BILIBILI_LOGO.svg'
-import cross from '../../assets/index/homepage/cross.svg'
+import baidu from '@/assets/index/homepage/baidu.svg'
+import google from '@/assets/index/homepage/google.svg'
+import bilibili from '@/assets/index/homepage/BILIBILI_LOGO.svg'
+import cross from '@/assets/index/homepage/cross.svg'
 import {mdiCached, mdiMagnify} from '@mdi/js'
 import {fetchHotSearches, reportSearch} from '@/utils/analytics'
 
@@ -102,7 +102,7 @@ const HISTORY_STORAGE_KEY = 'k_search_history'
 const MAX_HISTORY = 8
 
 export default {
-  name: "HomePage",
+  name: "SearchBar",
 
   computed: {
     colsResponse() {

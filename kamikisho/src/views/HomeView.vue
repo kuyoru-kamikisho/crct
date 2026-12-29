@@ -5,19 +5,19 @@
     </transition>
 
     <transition enter-active-class="k-animated k-bounceInDown" leave-active-class="k-animated k-bounceOutUp">
-      <ExtraPage v-if="$store.state.homepageExtra"></ExtraPage>
+      <DirectoryPage v-if="$store.state.homepageExtra"></DirectoryPage>
     </transition>
   </div>
 </template>
 
 <script>
-import ExtraPage from "@/components/index/ExtraPage.vue";
+import DirectoryPage from "@/components/home/DirectoryPage.vue";
 
 export default {
   name: 'HomeView',
   components: {
-    ExtraPage,
-    HomePage: () => import("@/components/index/HomePage.vue"),
+    DirectoryPage,
+    HomePage: () => import("@/components/home/HomePage.vue"),
   },
 }
 </script>

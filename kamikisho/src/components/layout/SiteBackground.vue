@@ -9,7 +9,7 @@
 import bgImage from "@/assets/index/homepage/fuyugirl.jpg";
 
 export default {
-  name: "Background",
+  name: "SiteBackground",
   data: () => ({
     bgImage,
   }),

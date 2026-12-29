@@ -4,7 +4,7 @@
 
       <v-app-bar-nav-icon @click="homepageExCommit">
         <img class="k-nav-icon k-absolute k-cursor-pointer k-nav-img k-z-index-1"
-          src="../../assets/index/homepage/sitebar-icon.png" />
+          src="@/assets/index/homepage/sitebar-icon.png" />
       </v-app-bar-nav-icon>
 
       <v-tabs :value="activeTab" show-arrows background-color="transparent" color="red accent-3" right align-with-title>

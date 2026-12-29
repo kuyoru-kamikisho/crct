@@ -1,4 +1,10 @@
+import sys
 from contextlib import asynccontextmanager
+from pathlib import Path
+
+BASE_DIR = str(Path(__file__).resolve().parent)
+if BASE_DIR not in sys.path:
+    sys.path.insert(0, BASE_DIR)
 
 from fastapi import FastAPI, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -140,4 +146,7 @@ if __name__ == "__main__":
     parser.add_argument("--reload", action="store_true", help="开启热重载（开发模式）")
     args = parser.parse_args()
 
-    uvicorn.run("main:app", host=args.host, port=args.port, reload=args.reload)
+    if args.reload:
+        uvicorn.run("main:app", host=args.host, port=args.port, reload=True, app_dir=BASE_DIR)
+    else:
+        uvicorn.run(app, host=args.host, port=args.port)

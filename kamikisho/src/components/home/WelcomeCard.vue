@@ -51,7 +51,7 @@ const ANIME_QUOTES = [
 ]
 
 export default {
-  name: "Section1",
+  name: "WelcomeCard",
   data() {
     return {
       quotes: ANIME_QUOTES,
