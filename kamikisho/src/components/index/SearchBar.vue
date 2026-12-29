@@ -1,8 +1,15 @@
 <template>
   <v-card width="100%" tile color="transparent" class="mx-auto mb-sm-2 mb-md-4 mb-lg-7 mb-xl-9 mt-3" elevation="0">
-    <v-form>
-      <template v-for="(item,index) in searchers">
-        <v-row v-show="item.showif" align-content="center" justify="center" no-gutters dense>
+    <v-form @submit.prevent>
+      <v-row
+        v-for="(item,index) in searchers"
+        v-show="item.showif"
+        :key="item.title"
+        align-content="center"
+        justify="center"
+        no-gutters
+        dense
+      >
           <v-col class="k-relative" :cols="colsResponse" align-self="center">
             <v-text-field
                 height="24"
@@ -33,8 +40,52 @@
               </v-sheet>
             </v-btn>
           </v-col>
-        </v-row>
-      </template>
+      </v-row>
+
+      <v-row v-if="localHistory.length || hotSearches.length" align-content="center" justify="center" no-gutters dense>
+        <v-col :cols="colsResponse" class="k-suggest-panel">
+          <div v-if="localHistory.length" class="k-suggest-row">
+            <span class="k-suggest-label">历史搜索</span>
+            <div class="k-chip-list">
+              <button
+                v-for="word in localHistory"
+                :key="'h-' + word"
+                type="button"
+                class="k-chip"
+                :title="'填充：' + word"
+                @click="fillKeyword(word)"
+              >
+                {{ word }}
+              </button>
+              <button
+                type="button"
+                class="k-clear-history"
+                title="清空本地搜索历史"
+                @click="clearHistory"
+              >
+                清空
+              </button>
+            </div>
+          </div>
+
+          <div v-if="hotSearches.length" class="k-suggest-row">
+            <span class="k-suggest-label">全站热搜</span>
+            <div class="k-chip-list">
+              <button
+                v-for="item in hotSearches"
+                :key="'hot-' + item.keyword"
+                type="button"
+                class="k-chip k-chip-hot"
+                :title="'热搜 ' + item.search_count + ' 次 · 点击填充'"
+                @click="fillKeyword(item.keyword)"
+              >
+                <span>{{ item.keyword }}</span>
+                <span class="k-chip-count">{{ item.search_count }}</span>
+              </button>
+            </div>
+          </div>
+        </v-col>
+      </v-row>
     </v-form>
   </v-card>
 </template>
@@ -45,6 +96,10 @@ import google from '../../assets/index/homepage/google.svg'
 import bilibili from '../../assets/index/homepage/BILIBILI_LOGO.svg'
 import cross from '../../assets/index/homepage/cross.svg'
 import {mdiCached, mdiMagnify} from '@mdi/js'
+import {fetchHotSearches, reportSearch} from '@/utils/analytics'
+
+const HISTORY_STORAGE_KEY = 'k_search_history'
+const MAX_HISTORY = 8
 
 export default {
   name: "HomePage",
@@ -69,6 +124,8 @@ export default {
   data: () => ({
     cross: cross,
     searchContent: "",
+    localHistory: [],
+    hotSearches: [],
     searchers: [
       {
         showif: true,
@@ -119,57 +176,89 @@ export default {
       else
         this.$data.searchers[index + 1].showif = true
     },
-    record() {
-      let where = 'k_history_' + localStorage.getItem('k_history_index')
-      let suffix = Number(localStorage.getItem('k_history_index'));
-      let content = this.$data.searchContent
-      localStorage.setItem(where, content)
-      if (localStorage.getItem('k_history_index') !== '4') {
-        suffix += 1
-        localStorage.setItem('k_history_index', suffix + "")
-      } else {
-        localStorage.setItem('k_history_index', '0')
+    loadHistory() {
+      try {
+        const raw = localStorage.getItem(HISTORY_STORAGE_KEY)
+        if (raw) {
+          const parsed = JSON.parse(raw)
+          if (Array.isArray(parsed)) {
+            this.localHistory = parsed
+              .map((v) => String(v || '').trim())
+              .filter((v) => v && v.toLowerCase() !== 'tamago')
+              .slice(0, MAX_HISTORY)
+            return
+          }
+        }
+        // Migrate legacy k_history_0..4 entries if present
+        const legacy = []
+        for (let i = 0; i < 5; i++) {
+          const val = (localStorage.getItem('k_history_' + i) || '').trim()
+          if (val && val.toLowerCase() !== 'tamago' && !legacy.includes(val)) {
+            legacy.push(val)
+          }
+        }
+        this.localHistory = legacy.slice(0, MAX_HISTORY)
+        if (this.localHistory.length) {
+          localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(this.localHistory))
+        }
+      } catch (e) {
+        this.localHistory = []
       }
-
+    },
+    record(content) {
+      const trimmed = (content || '').trim()
+      if (!trimmed || trimmed.toLowerCase() === 'tamago') return
+      const next = [trimmed, ...this.localHistory.filter((item) => item !== trimmed)].slice(0, MAX_HISTORY)
+      this.localHistory = next
+      try {
+        localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(next))
+      } catch (e) {
+        // ignore storage quota errors
+      }
+    },
+    clearHistory() {
+      this.localHistory = []
+      this.upIndex = 0
+      try {
+        localStorage.removeItem(HISTORY_STORAGE_KEY)
+        for (let i = 0; i < 5; i++) {
+          localStorage.removeItem('k_history_' + i)
+        }
+      } catch (e) {
+        // ignore storage errors
+      }
+    },
+    fillKeyword(word) {
+      this.searchContent = word
+    },
+    async loadHotSearches() {
+      this.hotSearches = await fetchHotSearches(8)
     },
     enterKeyUp(index) {
-      if (this.$data.searchContent !== '') {
-        if (this.$data.searchContent !== 'tamago') {
-          let searchURL = this.$data.searchers[index].redirect + this.$data.searchContent;
-          this.record()
+      const content = (this.$data.searchContent || '').trim()
+      if (content !== '') {
+        if (content !== 'tamago') {
+          const searcher = this.$data.searchers[index]
+          this.record(content)
+          reportSearch({ keyword: content, engine: searcher.title })
+          const searchURL = searcher.redirect + encodeURIComponent(content)
           window.location.assign(searchURL)
         } else {
-          this, this.record()
           this.$store.commit('tamago')
           this.$data.searchContent = ''
         }
       }
     },
-    historyReg() {
-      if (localStorage.getItem('k_history_index') === null) {
-        localStorage.setItem('k_history_index', '0')
-        localStorage.setItem('k_history_0', '')
-        localStorage.setItem('k_history_1', '')
-        localStorage.setItem('k_history_2', '')
-        localStorage.setItem('k_history_3', '')
-        localStorage.setItem('k_history_4', '')
-      }
-    },
     upKeyUp() {
-      let i = this.$data.upIndex
-      let w = 'k_history_' + i
-      let c = localStorage.getItem(w);
-      this.$data.searchContent = c
-      if (i === 4) {
-        this.$data.upIndex = 0
-      } else {
-        this.$data.upIndex += 1
-      }
+      if (!this.localHistory.length) return
+      this.$data.searchContent = this.localHistory[this.$data.upIndex] || ''
+      this.$data.upIndex = (this.$data.upIndex + 1) % this.localHistory.length
     }
   },
 
   mounted() {
-    this.historyReg()
+    this.loadHistory()
+    this.loadHotSearches()
   }
 }
 </script>
@@ -219,4 +308,103 @@ input[type="search"] {
   }
 }
 
+.k-suggest-panel {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.k-suggest-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.k-suggest-label {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.k-chip-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.k-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background-color: rgba(255, 255, 255, 0.65);
+  color: #1f2430;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #0284c7;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.14);
+  }
+}
+
+.k-chip-hot {
+  border-color: rgba(225, 29, 72, 0.18);
+
+  &:hover {
+    color: #e11d48;
+    box-shadow: 0 2px 8px rgba(225, 29, 72, 0.14);
+  }
+}
+
+.k-chip-count {
+  font-size: 10px;
+  color: #e11d48;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.k-clear-history {
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  font-size: 11px;
+  padding: 2px 6px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #e11d48;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .k-suggest-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
 </style>

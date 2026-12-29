@@ -11,7 +11,13 @@
       </a>
 
       <v-sheet color="transparent" class="k-items">
-        <a class="k-display-inline-block k-relative k-a-hover" v-for="(sl,i) in topic.List" :href="sl.link" :key="i">
+        <a
+          class="k-display-inline-block k-relative k-a-hover"
+          v-for="(sl,i) in topic.List"
+          :href="sl.link"
+          :key="i"
+          @click="onLinkClick(topic.title, sl)"
+        >
           <div class="k-div k-display-inline-block k-relative my-2">
             <p class="k-absolute k-left-0 k-top-0 k-p k-p-common"></p>
             <span class="k-link-text k-link-text-common">{{ sl.name }}</span>
@@ -29,6 +35,8 @@
  * 本组件用于构成快捷方式页面，本页初始化时不对外显示，显示条件为点击左上角站标
  */
 
+import { reportLinkClick } from '@/utils/analytics'
+
 export default {
   name: "Section2",
 
@@ -39,13 +47,13 @@ export default {
             title: "动漫/漫画",
             List: [
               {name: "哔哩哔哩", link: "https://www.bilibili.com/", area: "g"},
-              {name: "爱恋动漫BT", link: "https://www.kisssub.org/", area: "b"},
+              {name: "樱之空", link: "https://skr.skr2.cc:666/", area: "g"},
               {name: "AGE动漫", link: "http://www.age.tv/", area: "g"},
               {name: "MX动漫", link: "https://www.mxdm6.fans/", area: "b"},
               {name: "咕咕番", link: "https://www.gugu3.com/", area: "g"},
-              {name: "樱之空", link: "https://skr.skr2.cc:666/", area: "g"},
               {name: "NyaFun", link: "https://www.nyafun.org/", area: "b"},
               {name: "樱花动漫", link: "https://www.yinhuadm.vip/", area: "b"},
+              {name: "爱恋动漫BT", link: "https://www.kisssub.org/", area: "b"},
               {name: "girigiri", link: "https://girigirilove.top/", area: "r"},
               {name: "omoFun", link: "https://www.omofun.in/", area: "b"},
               {name: "奇奇动漫", link: "https://www.qiqidongman.com/", area: "g"},
@@ -146,6 +154,13 @@ export default {
         ],
   }),
   methods: {
+    onLinkClick(category, sl) {
+      reportLinkClick({
+        name: sl.name,
+        url: sl.link,
+        category,
+      })
+    },
     db(e) {
       console.log(e.target)
       if (this.$store.state.homepageExtra) {

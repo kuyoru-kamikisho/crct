@@ -24,6 +24,7 @@
 import "./assets/global/css-less/global.less"
 import NavigationBar from "@/components/index/NavigationBar.vue";
 import Background from "@/components/index/Background.vue";
+import { reportVisit } from "@/utils/analytics";
 
 const app_main = {
   name: 'App',
@@ -105,6 +106,7 @@ const app_main = {
   mounted() {
     document.addEventListener('keydown', (e) => this.hp(e))
     this.deferNonCritical()
+    reportVisit()
   }
 };
 
