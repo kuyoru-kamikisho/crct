@@ -10,7 +10,7 @@
         <span v-text="topic.title"></span>
       </a>
 
-      <v-sheet color="rgb(255 255 255 / 45%)" class="k-items">
+      <v-sheet color="transparent" class="k-items">
         <a class="k-display-inline-block k-relative k-a-hover" v-for="(sl,i) in topic.List" :href="sl.link" :key="i">
           <div class="k-div k-display-inline-block k-relative my-2">
             <p class="k-absolute k-left-0 k-top-0 k-p k-p-common"></p>
@@ -24,7 +24,8 @@
   </section>
 </template>
 
-<script>/**
+<script>
+/**
  * 本组件用于构成快捷方式页面，本页初始化时不对外显示，显示条件为点击左上角站标
  */
 
@@ -57,6 +58,31 @@ export default {
               {name: "E-hentai", link: "https://e-hentai.org/", area: "r"},
               {name: "18comic", link: "https://18comic.vip/", area: "r"},
               {name: "ACG盒子", link: "https://www.acgbox.link/", area: "g"},
+            ],
+          },
+          {
+            title: "AI工具",
+            List: [
+              {name: "ChatGPT", link: "https://chatgpt.com/", area: "r"},
+              {name: "Gemini", link: "https://gemini.google.com/", area: "r"},
+              {name: "DeepSeek", link: "https://chat.deepseek.com/", area: "g"},
+              {name: "豆包", link: "https://www.doubao.com/", area: "g"},
+              {name: "Grok", link: "https://grok.com/", area: "r"},
+              {name: "Perplexity", link: "https://www.perplexity.ai/", area: "r"},
+              {name: "Kimi", link: "https://www.kimi.com/", area: "g"},
+              {name: "通义千问", link: "https://www.qianwen.com/", area: "g"},
+              {name: "腾讯元宝", link: "https://yuanbao.tencent.com/", area: "g"},
+              {name: "NotebookLM", link: "https://notebooklm.google.com/", area: "r"},
+              {name: "Midjourney", link: "https://www.midjourney.com/", area: "r"},
+              {name: "即梦AI", link: "https://jimeng.jianying.com/", area: "g"},
+              {name: "可灵AI", link: "https://klingai.com/", area: "g"},
+              {name: "Cursor", link: "https://www.cursor.com/", area: "b"},
+              {name: "Runway", link: "https://runwayml.com/", area: "r"},
+              {name: "Suno", link: "https://suno.com/", area: "r"},
+              {name: "智谱清言", link: "https://chatglm.cn/", area: "g"},
+              {name: "秘塔搜索", link: "https://metaso.cn/", area: "g"},
+              {name: "LiblibAI", link: "https://www.liblib.art/", area: "g"},
+              {name: "文心一言", link: "https://yiyan.baidu.com/", area: "g"},
             ],
           },
           {
@@ -173,18 +199,29 @@ a {
 }
 
 .k-a-title {
-  display: block;
-  color: rgba(235, 241, 241, 0.76);
+  display: inline-flex;
+  align-items: center;
+  color: #181a20;
   font-size: 18px;
+  font-weight: 700;
   cursor: default !important;
   font-style: italic;
-  margin: 0 0 1em 0;
+  margin: 0 0 0.6em 0;
+  padding: 5px 14px 6px 12px;
+  border-radius: 8px 8px 0 0;
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-bottom: none;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  letter-spacing: 0.06em;
 
   position: relative;
   background-image: linear-gradient(to right, #ee124b, #ec20c0 6px, transparent 6px, transparent 4px);
   background-position: 0 bottom;
   background-repeat: repeat-x;
-  background-size: 10px 1px;
+  background-size: 10px 2px;
 }
 
 .k-a-hover {
@@ -210,6 +247,13 @@ a {
 
 .k-items {
   margin-left: 16px;
+  padding: 6px 10px;
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 0 10px 10px 10px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
 }
 
 @media screen and (max-width: 960px) {
@@ -224,23 +268,26 @@ a {
   padding: 0 0 0 .9rem;
   overflow: hidden;
   word-break: keep-all;
-  height: 18px;
-  font-weight: 500;
-  background-color: #f1eded21;
+  height: 22px;
+  line-height: 22px;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
 }
 
 .k-link-text {
-  color: #242222;
+  color: #16181d;
   margin: 0;
   font-family: PingFang SC, HarmonyOS_Medium, Helvetica Neue, Microsoft YaHei, sans-serif, '汉仪文黑-85W';
   transition: color .3s ease, margin-left .3s ease;
 }
 
 .k-link-text-common {
-  letter-spacing: .08rem;
-  font-size: 17px;
+  letter-spacing: .06rem;
+  font-size: 16px;
   position: relative;
-  bottom: 4px;
+  bottom: 0;
+  white-space: nowrap;
 }
 
 .k-p-common {
@@ -275,14 +322,14 @@ a {
 }
 
 .k-r {
-  background-color: #ff0c26;
+  background-color: #e11d48;
 }
 
 .k-b {
-  background-color: #0cb6ff;
+  background-color: #0284c7;
 }
 
 .k-g {
-  background-color: #79ff0c;
+  background-color: #22c55e;
 }
 </style>
