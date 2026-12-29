@@ -24,7 +24,9 @@ const store = new Vuex.Store({
 
         s2p: false,
 
-        tamago: false
+        tamago: false,
+
+        spectrumEffect: false
     },
 
     mutations: {
@@ -76,6 +78,10 @@ const store = new Vuex.Store({
                 state.navbar[state.tem] = true
             }
         },
+        setSpectrumEffect(state, enabled) {
+            state.spectrumEffect = Boolean(enabled)
+        },
+
         showLogin(state) {
             state.displayLogin = true
             state.displayRegister = false

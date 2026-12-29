@@ -41,6 +41,14 @@ const app_main = {
     isSpectrumRoute() {
       return this.$route && this.$route.path === '/spectrum'
     },
+    shouldShowForegroundEffect() {
+      return !this.isSpectrumRoute || this.$store.state.spectrumEffect
+    },
+  },
+  watch: {
+    shouldShowForegroundEffect(val) {
+      this.syncForegroundEffect(val)
+    },
   },
   methods: {
     /**
@@ -56,16 +64,37 @@ const app_main = {
         _this()
       }
     },
+    syncForegroundEffect(enabled) {
+      const motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (!enabled) {
+        if (this._snowModule) {
+          this._snowModule.stopSnow()
+        }
+        return
+      }
+      if (!motionOk) return
+      if (this._snowModule) {
+        this._snowModule.startSnow()
+        return
+      }
+      import("./assets/global/js-effects/snow-float.js").then((mod) => {
+        this._snowModule = mod
+        if (!this.shouldShowForegroundEffect) {
+          mod.stopSnow()
+        } else {
+          mod.startSnow()
+        }
+      })
+    },
     deferNonCritical() {
       const idle = typeof requestIdleCallback === 'function'
           ? (cb) => requestIdleCallback(cb, {timeout: 1800})
           : (cb) => setTimeout(cb, 1)
 
       idle(() => {
-        const motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
         const isPointerFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-        if (motionOk) {
-          import("./assets/global/js-effects/snow-float.js")
+        if (this.shouldShowForegroundEffect) {
+          this.syncForegroundEffect(true)
         }
         if (isPointerFine) {
           this.showCursor = true

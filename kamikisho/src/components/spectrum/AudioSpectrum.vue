@@ -39,6 +39,24 @@
 
     <!-- 右侧：控制面板 -->
     <aside class="spectrum-panel">
+      <!-- 前景特效开关（仅当前页面生效） -->
+      <section class="panel-section effect-toggle-section">
+        <div class="control-row">
+          <div class="effect-label-wrap">
+            <span class="control-label effect-label">全局前景特效</span>
+            <span class="helper-hint">仅当前页面生效</span>
+          </div>
+          <label class="panel-switch" title="切换雪花等全局前景特效">
+            <input
+              type="checkbox"
+              :checked="showForegroundEffect"
+              @change="onToggleForegroundEffect"
+            />
+            <span class="panel-switch-slider"></span>
+          </label>
+        </div>
+      </section>
+
       <!-- 音频上传与播放 -->
       <section class="panel-section">
         <h3 class="section-title">
@@ -623,6 +641,9 @@ export default {
         filter: `brightness(${this.bgBrightness}) saturate(${this.bgSaturation}) hue-rotate(${this.bgHue}deg)`,
       }
     },
+    showForegroundEffect() {
+      return this.$store.state.spectrumEffect
+    },
   },
   watch: {
     smoothing(val) {
@@ -689,8 +710,12 @@ export default {
       this._audioCtx.close().catch(() => {})
       this._audioCtx = null
     }
+    this.$store.commit('setSpectrumEffect', false)
   },
   methods: {
+    onToggleForegroundEffect(e) {
+      this.$store.commit('setSpectrumEffect', e.target.checked)
+    },
     _initCanvas() {
       this._ctx = this.$refs.canvas.getContext('2d')
       this._resizeCanvas()
@@ -1442,6 +1467,72 @@ export default {
   height: 16px;
   accent-color: #ff5c8d;
   cursor: pointer;
+}
+
+.effect-toggle-section {
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.effect-label-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.effect-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.panel-switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 21px;
+  flex-shrink: 0;
+  cursor: pointer;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+
+    &:checked + .panel-switch-slider {
+      background-color: #ff5c8d;
+    }
+
+    &:checked + .panel-switch-slider::before {
+      transform: translateX(17px);
+    }
+
+    &:focus-visible + .panel-switch-slider {
+      box-shadow: 0 0 0 2px rgba(255, 92, 141, 0.4);
+    }
+  }
+}
+
+.panel-switch-slider {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  transition: background-color 0.2s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease;
+  }
 }
 
 @media screen and (max-width: 960px) {
