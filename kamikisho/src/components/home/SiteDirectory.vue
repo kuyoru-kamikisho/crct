@@ -231,7 +231,7 @@ a {
   font-style: italic;
   margin: 0;
   padding: 5px 14px 6px 12px;
-  border-radius: 8px 8px 0 0;
+  border-radius: 0;
   background-color: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -284,7 +284,7 @@ a {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.88);
-  border-radius: 0 10px 10px 10px;
+  border-radius: 0;
   box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
   box-sizing: border-box;
 }
@@ -325,7 +325,7 @@ a {
   overflow: hidden;
   font-weight: 600;
   background-color: rgba(255, 255, 255, 0.45);
-  border-radius: 6px;
+  border-radius: 0;
   box-sizing: border-box;
   transition: background-color 0.2s ease, transform 0.1s ease;
 
