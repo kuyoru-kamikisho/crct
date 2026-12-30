@@ -25,8 +25,10 @@
                 hide-details
                 loader-height="0"
                 class="inputer pa-0"
+                @focus="isFocused = true"
+                @blur="isFocused = false"
                 @keyup.enter="enterKeyUp(index)"
-                @keyup.esc="searchContent=''"
+                @keyup.esc="searchContent=''; isFocused = false"
                 @keyup.up.prevent="upKeyUp"
             />
             <v-btn class="k-absolute-important-effect" @click="switchListFnc(index)" text icon>
@@ -42,10 +44,27 @@
           </v-col>
       </v-row>
 
-      <v-row v-if="localHistory.length || hotSearches.length" align-content="center" justify="center" no-gutters dense>
-        <v-col :cols="colsResponse" class="k-suggest-panel">
+      <transition name="k-suggest-fade">
+        <v-row
+          v-show="isFocused && (localHistory.length || hotSearches.length)"
+          align-content="center"
+          justify="center"
+          no-gutters
+          dense
+        >
+          <v-col :cols="colsResponse" class="k-suggest-panel" @mousedown.prevent>
           <div v-if="localHistory.length" class="k-suggest-row">
-            <span class="k-suggest-label">历史搜索</span>
+            <div class="k-suggest-label-col">
+              <span class="k-suggest-label">历史搜索</span>
+              <button
+                type="button"
+                class="k-clear-history"
+                title="清空本地搜索历史"
+                @click="clearHistory"
+              >
+                清空
+              </button>
+            </div>
             <div class="k-chip-list">
               <button
                 v-for="word in localHistory"
@@ -55,15 +74,7 @@
                 :title="'填充：' + word"
                 @click="fillKeyword(word)"
               >
-                {{ word }}
-              </button>
-              <button
-                type="button"
-                class="k-clear-history"
-                title="清空本地搜索历史"
-                @click="clearHistory"
-              >
-                清空
+                {{ truncateKeyword(word) }}
               </button>
             </div>
           </div>
@@ -79,13 +90,14 @@
                 :title="'热搜 ' + item.search_count + ' 次 · 点击填充'"
                 @click="fillKeyword(item.keyword)"
               >
-                <span>{{ item.keyword }}</span>
+                <span>{{ truncateKeyword(item.keyword) }}</span>
                 <span class="k-chip-count">{{ item.search_count }}</span>
               </button>
             </div>
           </div>
         </v-col>
-      </v-row>
+        </v-row>
+      </transition>
     </v-form>
   </v-card>
 </template>
@@ -124,6 +136,7 @@ export default {
   data: () => ({
     cross: cross,
     searchContent: "",
+    isFocused: false,
     localHistory: [],
     hotSearches: [],
     searchers: [
@@ -231,6 +244,11 @@ export default {
     fillKeyword(word) {
       this.searchContent = word
     },
+    truncateKeyword(word, maxLen = 8) {
+      const chars = Array.from(String(word || ''))
+      if (chars.length <= maxLen) return chars.join('')
+      return chars.slice(0, maxLen).join('') + '...'
+    },
     async loadHotSearches() {
       this.hotSearches = await fetchHotSearches(8)
     },
@@ -310,13 +328,10 @@ input[type="search"] {
 
 .k-suggest-panel {
   margin-top: 10px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.68);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  padding: 2px 4px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -324,18 +339,29 @@ input[type="search"] {
 
 .k-suggest-row {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   flex-wrap: nowrap;
+}
+
+.k-suggest-label-col {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
 }
 
 .k-suggest-label {
   flex-shrink: 0;
   font-size: 12px;
-  font-weight: 600;
-  color: #374151;
+  font-weight: 700;
+  color: #1f2430;
   letter-spacing: 0.04em;
+  line-height: 25px;
   white-space: nowrap;
+  background: transparent;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 1px 2px rgba(255, 255, 255, 0.9);
 }
 
 .k-chip-list {
@@ -343,16 +369,21 @@ input[type="search"] {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
+  max-height: 58px;
+  overflow: hidden;
 }
 
 .k-chip {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  background-color: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
   color: #1f2430;
   font-size: 12px;
   line-height: 1.4;
@@ -364,18 +395,18 @@ input[type="search"] {
   transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 
   &:hover {
-    background-color: rgba(255, 255, 255, 0.95);
+    background-color: rgba(255, 255, 255, 0.88);
     color: #0284c7;
-    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.14);
+    box-shadow: 0 3px 12px rgba(2, 132, 199, 0.16);
   }
 }
 
 .k-chip-hot {
-  border-color: rgba(225, 29, 72, 0.18);
+  border-color: rgba(225, 29, 72, 0.24);
 
   &:hover {
     color: #e11d48;
-    box-shadow: 0 2px 8px rgba(225, 29, 72, 0.14);
+    box-shadow: 0 3px 12px rgba(225, 29, 72, 0.16);
   }
 }
 
@@ -383,21 +414,34 @@ input[type="search"] {
   font-size: 10px;
   color: #e11d48;
   font-weight: 600;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .k-clear-history {
   border: none;
   background: transparent;
-  color: #6b7280;
+  color: #374151;
   font-size: 11px;
+  font-weight: 500;
   padding: 2px 6px;
   cursor: pointer;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.95), 0 1px 2px rgba(255, 255, 255, 0.9);
   transition: color 0.2s ease;
 
   &:hover {
     color: #e11d48;
   }
+}
+
+.k-suggest-fade-enter-active,
+.k-suggest-fade-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.k-suggest-fade-enter,
+.k-suggest-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 @media screen and (max-width: 600px) {
