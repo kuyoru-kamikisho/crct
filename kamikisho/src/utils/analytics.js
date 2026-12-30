@@ -88,3 +88,19 @@ export async function fetchHotSearches(limit = 8) {
     return []
   }
 }
+
+export async function fetchStats(top = 20) {
+  const res = await fetch(apiUrl(`/api/stats?top=${encodeURIComponent(top)}`))
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`)
+  }
+  return res.json()
+}
+
+export async function fetchRecentLogs(limit = 30) {
+  const res = await fetch(apiUrl(`/api/stats/recent?limit=${encodeURIComponent(limit)}`))
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`)
+  }
+  return res.json()
+}

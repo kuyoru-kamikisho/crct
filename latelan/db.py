@@ -236,6 +236,8 @@ def get_summary_stats(top_n: int = 20) -> dict:
     with db_session() as conn:
         total_visits_row = conn.execute("SELECT COUNT(*) AS cnt FROM visits").fetchone()
         unique_ips_row = conn.execute("SELECT COUNT(*) AS cnt FROM ip_stats").fetchone()
+        total_clicks_row = conn.execute("SELECT COUNT(*) AS cnt FROM link_clicks").fetchone()
+        total_searches_row = conn.execute("SELECT COUNT(*) AS cnt FROM search_logs").fetchone()
         ip_rows = conn.execute(
             """
             SELECT ip, browser, total_visits, last_visit_at
@@ -275,8 +277,48 @@ def get_summary_stats(top_n: int = 20) -> dict:
     return {
         "total_visits": int(total_visits_row["cnt"]) if total_visits_row else 0,
         "unique_ips": int(unique_ips_row["cnt"]) if unique_ips_row else 0,
+        "total_clicks": int(total_clicks_row["cnt"]) if total_clicks_row else 0,
+        "total_searches": int(total_searches_row["cnt"]) if total_searches_row else 0,
         "browsers": [dict(r) for r in browser_rows],
         "top_ips": [dict(r) for r in ip_rows],
         "top_links": [dict(r) for r in link_rows],
         "top_searches": [dict(r) for r in search_rows],
+    }
+
+
+def get_recent_logs(limit: int = 30) -> dict:
+    safe_limit = max(1, min(limit, 100))
+    with db_session() as conn:
+        recent_visits = conn.execute(
+            """
+            SELECT id, ip, browser, visited_at
+            FROM visits
+            ORDER BY id DESC
+            LIMIT ?
+            """,
+            (safe_limit,),
+        ).fetchall()
+        recent_clicks = conn.execute(
+            """
+            SELECT id, ip, link_name, link_url, category, clicked_at
+            FROM link_clicks
+            ORDER BY id DESC
+            LIMIT ?
+            """,
+            (safe_limit,),
+        ).fetchall()
+        recent_searches = conn.execute(
+            """
+            SELECT id, ip, keyword, engine, searched_at
+            FROM search_logs
+            ORDER BY id DESC
+            LIMIT ?
+            """,
+            (safe_limit,),
+        ).fetchall()
+
+    return {
+        "visits": [dict(r) for r in recent_visits],
+        "clicks": [dict(r) for r in recent_clicks],
+        "searches": [dict(r) for r in recent_searches],
     }

@@ -91,7 +91,7 @@
 </template>
 
 <script>
-import { mdiChevronDown, mdiWaveform } from '@mdi/js'
+import { mdiChartBar, mdiChevronDown, mdiWaveform } from '@mdi/js'
 
 export default {
   name: 'NavigationBar',
@@ -112,6 +112,15 @@ export default {
         icon: mdiWaveform,
         color: '#e11d48',
         bg: 'rgba(225, 29, 72, 0.12)',
+      },
+      {
+        id: 'stats',
+        name: '网站数据',
+        desc: '查看访客 IP、浏览器分布、热门链接点击、热搜排行与最近操作流水',
+        path: '/stats',
+        icon: mdiChartBar,
+        color: '#0284c7',
+        bg: 'rgba(2, 132, 199, 0.14)',
       },
     ],
   }),

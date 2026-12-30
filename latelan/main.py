@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 
 from db import (
     get_hot_searches,
+    get_recent_logs,
     get_summary_stats,
     init_db,
     record_click,
@@ -134,6 +135,11 @@ def hot_searches(limit: int = Query(default=8, ge=1, le=50)):
 @app.get("/api/stats")
 def stats(top: int = Query(default=20, ge=1, le=100)):
     return get_summary_stats(top_n=top)
+
+
+@app.get("/api/stats/recent")
+def recent_stats(limit: int = Query(default=30, ge=1, le=100)):
+    return get_recent_logs(limit=limit)
 
 
 if __name__ == "__main__":

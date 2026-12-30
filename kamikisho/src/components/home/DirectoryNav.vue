@@ -13,7 +13,7 @@
 export default {
   name: "DirectoryNav",
   data: () => ({
-    toh: ['动漫/漫画', 'AI工具', '图片', '工具', '社区', '编程']
+    toh: ['动漫/漫画', 'AI工具', '创作', '工具', '社区', '编程']
   }),
 }
 </script>

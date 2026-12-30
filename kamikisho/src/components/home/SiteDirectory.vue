@@ -94,7 +94,7 @@ export default {
             ],
           },
           {
-            title: "图片",
+            title: "创作",
             List: [
               {name: "Pixiv", link: "https://www.pixiv.net/", area: "r"},
               {name: "Fanbox", link: "https://www.fanbox.cc/", area: "r"},
@@ -103,6 +103,14 @@ export default {
               {name: "Lofter", link: "https://www.lofter.com/", area: "g"},
               {name: "米画师", link: "https://www.mihuashi.com/", area: "g"},
               {name: "Yand.re", link: "https://yande.re/post", area: "r"},
+              {name: "模之屋", link: "https://www.aplaybox.com/", area: "g"},
+              {name: "香蕉网", link: "https://gamebanana.com/", area: "b"},
+              {name: "BOOTH", link: "https://booth.pm/", area: "r"},
+              {name: "BowlRoll", link: "https://bowlroll.net/", area: "r"},
+              {name: "Sketchfab", link: "https://sketchfab.com/", area: "b"},
+              {name: "Poly Haven", link: "https://polyhaven.com/", area: "b"},
+              {name: "爱给网", link: "https://www.aigei.com/", area: "g"},
+              {name: "CGTrader", link: "https://www.cgtrader.com/", area: "b"},
             ],
           },
           {

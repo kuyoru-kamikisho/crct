@@ -27,6 +27,11 @@ const routes = [
     component: () => import('@/views/SpectrumView.vue'),
   },
   {
+    path: '/stats',
+    name: 'stats',
+    component: () => import('@/views/StatsView.vue'),
+  },
+  {
     path: '*',
     redirect: '/',
   },

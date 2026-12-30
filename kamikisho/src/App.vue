@@ -3,19 +3,19 @@
 
     <CursorCollimator v-if="showCursor"></CursorCollimator>
 
-    <SiteBackground v-if="!isSpectrumRoute"></SiteBackground>
+    <SiteBackground v-if="!isToolFullPage"></SiteBackground>
 
     <NavigationBar ref="Nav"></NavigationBar>
 
     <transition enter-active-class="k-animated bounceInRight" leave-active-class="k-animated bounceOutRight">
-      <DirectoryNav v-if="!isSpectrumRoute && this.$store.state.s2p"></DirectoryNav>
+      <DirectoryNav v-if="!isToolFullPage && this.$store.state.s2p"></DirectoryNav>
     </transition>
 
     <v-main>
       <router-view></router-view>
     </v-main>
 
-    <Tamago v-if="!isSpectrumRoute && this.$store.state.tamago"></Tamago>
+    <Tamago v-if="!isToolFullPage && this.$store.state.tamago"></Tamago>
 
   </v-app>
 </template>
@@ -41,6 +41,10 @@ const app_main = {
   computed: {
     isSpectrumRoute() {
       return this.$route && this.$route.path === '/spectrum'
+    },
+    isToolFullPage() {
+      const path = this.$route && this.$route.path
+      return path === '/spectrum' || path === '/stats'
     },
     shouldShowForegroundEffect() {
       return !this.isSpectrumRoute || this.$store.state.spectrumEffect
