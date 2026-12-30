@@ -12,17 +12,17 @@
 
       <v-sheet color="transparent" class="k-items">
         <a
-          class="k-display-inline-block k-relative k-a-hover"
+          class="k-link-item k-relative k-a-hover"
           v-for="(sl,i) in topic.List"
           :href="sl.link"
           :key="i"
           @click="onLinkClick(topic.title, sl)"
         >
-          <div class="k-div k-display-inline-block k-relative my-2">
+          <div class="k-div k-relative">
             <p class="k-absolute k-left-0 k-top-0 k-p k-p-common"></p>
             <span class="k-link-text k-link-text-common">{{ sl.name }}</span>
-            <i :class="'k-absolute k-i-left k-'+sl.area"></i>
-            <i :class="'k-absolute k-i-right k-'+sl.area"></i>
+            <i :class="'k-absolute k-top-0 k-i-left k-'+sl.area"></i>
+            <i :class="'k-absolute k-top-0 k-i-right k-'+sl.area"></i>
           </div>
         </a>
       </v-sheet>
@@ -198,7 +198,7 @@ section#section2 {
 
 @media screen and (max-width: 960px) {
   .k-site-box-class {
-    margin: 1.67rem 0 0 36px;
+    margin: 1.25rem 12px 0;
   }
 }
 
@@ -225,11 +225,11 @@ a {
   display: inline-flex;
   align-items: center;
   color: #181a20;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   cursor: default !important;
   font-style: italic;
-  margin: 0 0 0.6em 0;
+  margin: 0;
   padding: 5px 14px 6px 12px;
   border-radius: 8px 8px 0 0;
   background-color: rgba(255, 255, 255, 0.78);
@@ -245,6 +245,12 @@ a {
   background-position: 0 bottom;
   background-repeat: repeat-x;
   background-size: 10px 2px;
+}
+
+.k-link-item {
+  display: block;
+  width: 100%;
+  min-width: 0;
 }
 
 .k-a-hover {
@@ -269,33 +275,63 @@ a {
 }
 
 .k-items {
-  margin-left: 16px;
-  padding: 6px 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-left: 0;
+  padding: 10px;
   background-color: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.88);
   border-radius: 0 10px 10px 10px;
   box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
+  box-sizing: border-box;
 }
 
-@media screen and (max-width: 960px) {
+@media screen and (min-width: 600px) {
   .k-items {
-    margin-left: 0px;
-    margin-right: 16px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px;
+  }
+}
+
+@media screen and (min-width: 900px) {
+  .k-items {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 1180px) {
+  .k-items {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 1480px) {
+  .k-items {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
 .k-div {
-  width: 10rem;
-  padding: 0 0 0 .9rem;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 14px 0 16px;
   overflow: hidden;
-  word-break: keep-all;
-  height: 22px;
-  line-height: 22px;
   font-weight: 600;
-  background-color: rgba(255, 255, 255, 0.35);
-  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.45);
+  border-radius: 6px;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+
+  &:active {
+    transform: scale(0.98);
+  }
 }
 
 .k-link-text {
@@ -303,20 +339,36 @@ a {
   margin: 0;
   font-family: PingFang SC, HarmonyOS_Medium, Helvetica Neue, Microsoft YaHei, sans-serif, '汉仪文黑-85W';
   transition: color .3s ease, margin-left .3s ease;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .k-link-text-common {
-  letter-spacing: .06rem;
-  font-size: 16px;
+  letter-spacing: .04rem;
+  font-size: 14.5px;
   position: relative;
-  bottom: 0;
+  z-index: 1;
   white-space: nowrap;
+}
+
+@media screen and (min-width: 600px) {
+  .k-div {
+    height: 32px;
+  }
+
+  .k-link-text-common {
+    font-size: 15px;
+    letter-spacing: .05rem;
+  }
 }
 
 .k-p-common {
   background-color: black;
   width: 100%;
   height: 100%;
+  margin: 0;
+  z-index: 0;
+  pointer-events: none;
 }
 
 .k-p {
@@ -329,12 +381,16 @@ a {
   width: 4px;
   height: 100%;
   left: 6px;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .k-right-common {
   width: 6px;
   height: 100%;
   right: 10px;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .k-i-right {
