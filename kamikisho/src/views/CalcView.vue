@@ -1,5 +1,5 @@
 <template>
-  <div class="calc-page">
+  <div class="calc-page" :class="{ 'is-fullscreen': isFullscreen }">
     <div class="calc-shell">
       <!-- 顶部工具栏 -->
       <header class="calc-header">
@@ -8,22 +8,36 @@
           <span class="calc-title">汇计算</span>
         </div>
 
-        <div class="calc-mode-switch">
+        <div class="calc-header-right">
+          <div class="calc-mode-switch">
+            <button
+              type="button"
+              class="mode-btn"
+              :class="{ 'is-active': mode === 'standard' }"
+              @click="mode = 'standard'"
+            >
+              普通
+            </button>
+            <button
+              type="button"
+              class="mode-btn"
+              :class="{ 'is-active': mode === 'currency' }"
+              @click="mode = 'currency'"
+            >
+              汇率
+            </button>
+          </div>
+
           <button
             type="button"
-            class="mode-btn"
-            :class="{ 'is-active': mode === 'standard' }"
-            @click="mode = 'standard'"
+            class="fullscreen-btn"
+            :title="isFullscreen ? '退出全屏' : '全屏使用'"
+            :aria-label="isFullscreen ? '退出全屏' : '全屏使用'"
+            @click="toggleFullscreen"
           >
-            普通计算
-          </button>
-          <button
-            type="button"
-            class="mode-btn"
-            :class="{ 'is-active': mode === 'currency' }"
-            @click="mode = 'currency'"
-          >
-            汇率模式
+            <v-icon size="18" color="rgba(255,255,255,0.82)">
+              {{ isFullscreen ? icons.fullscreenExit : icons.fullscreen }}
+            </v-icon>
           </button>
         </div>
       </header>
@@ -43,6 +57,9 @@
               spellcheck="false"
               class="expr-input"
               placeholder="输入表达式，如 (1000*2)/5"
+              @focus="syncCaret"
+              @click="syncCaret"
+              @keyup="syncCaret"
               @keydown="onKeydown"
             />
             <div class="expr-result-line">
@@ -229,6 +246,8 @@
 import {
   mdiBackspaceOutline,
   mdiCalculatorVariant,
+  mdiFullscreen,
+  mdiFullscreenExit,
   mdiRefresh,
   mdiSwapVertical,
 } from '@mdi/js'
@@ -264,8 +283,11 @@ export default {
         swap: mdiSwapVertical,
         refresh: mdiRefresh,
         backspace: mdiBackspaceOutline,
+        fullscreen: mdiFullscreen,
+        fullscreenExit: mdiFullscreenExit,
       },
       mode: 'currency',
+      isFullscreen: false,
       expression: '',
       angleMode: 'deg',
       showScientific: true,
@@ -359,17 +381,32 @@ export default {
     },
     pressKey(val) {
       const input = this.$refs.exprInput
-      if (!input) {
+      const isFocused = input && document.activeElement === input
+      if (!isFocused) {
+        // 输入框未聚焦时直接追加到末尾，避免未聚焦时 selectionStart 为 0 导致输入顺序倒置
         this.expression += val
+        this._caretPos = this.expression.length
         return
       }
-      const start = typeof input.selectionStart === 'number' ? input.selectionStart : this.expression.length
-      const end = typeof input.selectionEnd === 'number' ? input.selectionEnd : this.expression.length
+      const fallback = this.expression.length
+      const start =
+        typeof this._caretPos === 'number'
+          ? Math.min(this._caretPos, fallback)
+          : typeof input.selectionStart === 'number'
+          ? input.selectionStart
+          : fallback
+      const end =
+        typeof input.selectionEnd === 'number' && input.selectionEnd > start
+          ? input.selectionEnd
+          : start
       this.expression = this.expression.slice(0, start) + val + this.expression.slice(end)
       const nextPos = start + val.length
+      this._caretPos = nextPos
       this.$nextTick(() => {
         try {
-          input.setSelectionRange(nextPos, nextPos)
+          if (document.activeElement === input) {
+            input.setSelectionRange(nextPos, nextPos)
+          }
         } catch (e) {
           // ignore on unsupported inputs
         }
@@ -378,24 +415,43 @@ export default {
     backspace() {
       if (!this.expression) return
       const input = this.$refs.exprInput
-      if (input && typeof input.selectionStart === 'number' && typeof input.selectionEnd === 'number') {
-        const start = input.selectionStart
-        const end = input.selectionEnd
+      const isFocused = input && document.activeElement === input
+      if (isFocused && typeof input.selectionStart === 'number' && typeof input.selectionEnd === 'number') {
+        const start =
+          typeof this._caretPos === 'number'
+            ? Math.min(this._caretPos, this.expression.length)
+            : input.selectionStart
+        const end = input.selectionEnd > start ? input.selectionEnd : start
         if (start !== end) {
           this.expression = this.expression.slice(0, start) + this.expression.slice(end)
-          this.$nextTick(() => input.setSelectionRange(start, start))
+          this._caretPos = start
+          this.$nextTick(() => {
+            if (document.activeElement === input) input.setSelectionRange(start, start)
+          })
           return
         }
         if (start > 0) {
           this.expression = this.expression.slice(0, start - 1) + this.expression.slice(start)
-          this.$nextTick(() => input.setSelectionRange(start - 1, start - 1))
+          const nextPos = start - 1
+          this._caretPos = nextPos
+          this.$nextTick(() => {
+            if (document.activeElement === input) input.setSelectionRange(nextPos, nextPos)
+          })
           return
         }
       }
       this.expression = this.expression.slice(0, -1)
+      this._caretPos = this.expression.length
+    },
+    syncCaret() {
+      const input = this.$refs.exprInput
+      if (input && typeof input.selectionStart === 'number') {
+        this._caretPos = input.selectionStart
+      }
     },
     clearAll() {
       this.expression = ''
+      this._caretPos = 0
     },
     onKeydown(e) {
       if (e.key === 'Enter') {
@@ -482,6 +538,43 @@ export default {
         this.rateLoading = false
       }
     },
+    toggleFullscreen() {
+      if (this.isFullscreen) {
+        this.exitFullscreen()
+      } else {
+        this.enterFullscreen()
+      }
+    },
+    enterFullscreen() {
+      if (this.isFullscreen) return
+      this.isFullscreen = true
+      this._pushedFullscreenState = true
+      try {
+        window.history.pushState({ calcFullscreen: true }, '')
+      } catch (e) {
+        this._pushedFullscreenState = false
+      }
+    },
+    exitFullscreen(fromPopstate = false) {
+      if (!this.isFullscreen) return
+      this.isFullscreen = false
+      if (!fromPopstate && this._pushedFullscreenState) {
+        this._ignoreNextPopstate = true
+        this._pushedFullscreenState = false
+        window.history.back()
+      } else {
+        this._pushedFullscreenState = false
+      }
+    },
+    onPopstate() {
+      if (this._ignoreNextPopstate) {
+        this._ignoreNextPopstate = false
+        return
+      }
+      if (this.isFullscreen) {
+        this.exitFullscreen(true)
+      }
+    },
     startPolling() {
       this.stopPolling()
       this.loadRates(true)
@@ -501,6 +594,9 @@ export default {
   mounted() {
     this.loadHistory()
     this._pollTimer = null
+    this._pushedFullscreenState = false
+    this._ignoreNextPopstate = false
+    window.addEventListener('popstate', this.onPopstate)
     if (window.innerWidth <= 600) {
       this.showScientific = false
     }
@@ -510,6 +606,7 @@ export default {
   },
   beforeDestroy() {
     this.stopPolling()
+    window.removeEventListener('popstate', this.onPopstate)
   },
 }
 </script>
@@ -556,6 +653,74 @@ export default {
   font-weight: 700;
   letter-spacing: 0.08em;
   color: #ffffff;
+}
+
+.calc-header-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fullscreen-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.18s ease, border-color 0.18s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+}
+
+.calc-page.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  padding: 12px;
+  align-items: center;
+
+  .calc-shell {
+    height: 100%;
+    max-height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .calc-header,
+  .calc-display,
+  .calc-subbar,
+  .history-strip,
+  .sci-grid {
+    flex-shrink: 0;
+  }
+
+  .main-grid {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+  }
+
+  .calc-key {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .sci-grid .key-sci {
+    height: clamp(32px, 4.8dvh, 42px);
+    min-height: 0;
+  }
 }
 
 .calc-mode-switch {
@@ -1012,39 +1177,100 @@ export default {
   .calc-page {
     padding: 0;
     align-items: stretch;
+    height: calc(100vh - 56px);
+    height: calc(100dvh - 56px);
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .calc-page.is-fullscreen {
+    padding: 0;
+    height: 100vh;
+    height: 100dvh;
+
+    .calc-shell {
+      height: 100%;
+      padding-top: calc(10px + env(safe-area-inset-top));
+    }
   }
 
   .calc-shell {
     max-width: 100%;
-    min-height: calc(100vh - 56px);
+    height: 100%;
+    min-height: 0;
     border-radius: 0;
     border: none;
-    padding: 12px 12px calc(16px + env(safe-area-inset-bottom));
+    padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .calc-header {
+    flex-shrink: 0;
+    margin-bottom: 8px;
+  }
+
+  .calc-display {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+
+  .calc-subbar {
+    flex-shrink: 0;
+    margin-bottom: 6px;
+  }
+
+  .history-strip {
+    flex-shrink: 0;
+    padding-bottom: 6px;
+    margin-bottom: 4px;
   }
 
   .expr-input {
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .converted-value {
-    font-size: 24px;
+    font-size: 22px;
+  }
+
+  .currency-divider {
+    margin: 6px 0;
+    padding: 4px 0;
+  }
+
+  .rate-status-bar {
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+
+  .sci-grid {
+    flex-shrink: 0;
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+
+  .sci-grid .key-sci {
+    height: clamp(30px, 4.5dvh, 38px);
+    min-height: 0;
+    font-size: 12.5px;
+    border-radius: 8px;
   }
 
   .main-grid {
-    gap: 8px;
+    flex: 1;
+    min-height: 0;
+    gap: 6px;
+    grid-template-rows: repeat(5, minmax(0, 1fr));
   }
 
   .calc-key {
-    min-height: 58px;
-    font-size: 21px;
-  }
-
-  .key-sci {
-    min-height: 42px;
-    font-size: 13px;
+    min-height: 0;
+    height: 100%;
+    font-size: 20px;
+    border-radius: 12px;
   }
 }
 </style>
