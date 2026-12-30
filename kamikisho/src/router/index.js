@@ -32,6 +32,11 @@ const routes = [
     component: () => import('@/views/StatsView.vue'),
   },
   {
+    path: '/calc',
+    name: 'calc',
+    component: () => import('@/views/CalcView.vue'),
+  },
+  {
     path: '*',
     redirect: '/',
   },

@@ -44,7 +44,7 @@ const app_main = {
     },
     isToolFullPage() {
       const path = this.$route && this.$route.path
-      return path === '/spectrum' || path === '/stats'
+      return path === '/spectrum' || path === '/stats' || path === '/calc'
     },
     shouldShowForegroundEffect() {
       return !this.isSpectrumRoute || this.$store.state.spectrumEffect

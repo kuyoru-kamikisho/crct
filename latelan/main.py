@@ -1,4 +1,9 @@
+import json
+import re
 import sys
+import time
+import urllib.error
+import urllib.request
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -140,6 +145,86 @@ def stats(top: int = Query(default=20, ge=1, le=100)):
 @app.get("/api/stats/recent")
 def recent_stats(limit: int = Query(default=30, ge=1, le=100)):
     return get_recent_logs(limit=limit)
+
+
+_RATE_CACHE: dict[str, tuple[float, dict]] = {}
+_RATE_CACHE_TTL = 4.0
+_CURRENCY_RE = re.compile(r"^[A-Z]{3}$")
+
+
+def _fetch_json(url: str, timeout: float = 5.0) -> dict:
+    req = urllib.request.Request(url, headers={"User-Agent": "LatelanRateProxy/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def _fetch_live_rates(base: str) -> tuple[dict[str, float], str]:
+    errors = []
+
+    try:
+        data = _fetch_json(f"https://open.er-api.com/v6/latest/{base}")
+        if data.get("result") == "success" and isinstance(data.get("rates"), dict):
+            return data["rates"], "open.er-api.com"
+        errors.append("open.er-api.com: invalid response")
+    except Exception as exc:
+        errors.append(f"open.er-api.com: {exc}")
+
+    try:
+        data = _fetch_json(f"https://api.frankfurter.app/latest?from={base}")
+        if isinstance(data.get("rates"), dict):
+            rates = dict(data["rates"])
+            rates[base] = 1.0
+            return rates, "frankfurter.app"
+        errors.append("frankfurter.app: invalid response")
+    except Exception as exc:
+        errors.append(f"frankfurter.app: {exc}")
+
+    raise RuntimeError("; ".join(errors) or "无法获取汇率数据")
+
+
+@app.get("/api/rates")
+def get_rates(base: str = Query(default="JPY", min_length=3, max_length=3)):
+    code = base.strip().upper()
+    fetched_at = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    if not _CURRENCY_RE.match(code):
+        return {
+            "ok": False,
+            "base": code,
+            "rates": {},
+            "source": "",
+            "fetched_at": fetched_at,
+            "error": "无效的货币代码",
+        }
+
+    now = time.time()
+    cached = _RATE_CACHE.get(code)
+    if cached and (now - cached[0]) < _RATE_CACHE_TTL:
+        payload = dict(cached[1])
+        payload["cached"] = True
+        return payload
+
+    try:
+        rates, source = _fetch_live_rates(code)
+        payload = {
+            "ok": True,
+            "base": code,
+            "rates": rates,
+            "source": source,
+            "fetched_at": fetched_at,
+            "cached": False,
+        }
+        _RATE_CACHE[code] = (now, payload)
+        return payload
+    except Exception as exc:
+        return {
+            "ok": False,
+            "base": code,
+            "rates": {},
+            "source": "",
+            "fetched_at": fetched_at,
+            "cached": False,
+            "error": str(exc),
+        }
 
 
 if __name__ == "__main__":

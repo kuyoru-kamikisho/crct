@@ -104,3 +104,11 @@ export async function fetchRecentLogs(limit = 30) {
   }
   return res.json()
 }
+
+export async function fetchExchangeRates(base = 'JPY') {
+  const res = await fetch(apiUrl(`/api/rates?base=${encodeURIComponent(base)}`))
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`)
+  }
+  return res.json()
+}

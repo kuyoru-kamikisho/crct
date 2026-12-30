@@ -91,7 +91,8 @@
 </template>
 
 <script>
-import { mdiChartBar, mdiChevronDown, mdiWaveform } from '@mdi/js'
+import { mdiCalculatorVariant, mdiChartBar, mdiChevronDown, mdiWaveform } from '@mdi/js'
+import { reportLinkClick } from '@/utils/analytics'
 
 export default {
   name: 'NavigationBar',
@@ -121,6 +122,15 @@ export default {
         icon: mdiChartBar,
         color: '#0284c7',
         bg: 'rgba(2, 132, 199, 0.14)',
+      },
+      {
+        id: 'calc',
+        name: '汇计算',
+        desc: '支持括号、根号、次方、三角函数与实时汇率换算的科学计算器',
+        path: '/calc',
+        icon: mdiCalculatorVariant,
+        color: '#10b981',
+        bg: 'rgba(16, 185, 129, 0.14)',
       },
     ],
   }),
@@ -153,7 +163,13 @@ export default {
       this.toolsMenuOpen = false
       this.hoveredTool = null
       if (!tool || !tool.path) return
-      if (/^https?:\/\//.test(tool.path)) {
+      const isExternal = /^https?:\/\//.test(tool.path)
+      reportLinkClick({
+        name: tool.name,
+        url: isExternal ? tool.path : `${window.location.origin}/#${tool.path}`,
+        category: '站内工具',
+      })
+      if (isExternal) {
         window.open(tool.path, '_blank', 'noopener,noreferrer')
         return
       }
