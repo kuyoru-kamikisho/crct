@@ -12,25 +12,11 @@
           首页
         </v-tab>
 
-        <v-menu
-          v-model="toolsMenuOpen"
-          offset-y
-          left
-          open-on-hover
-          :open-delay="60"
-          :close-delay="180"
-          :close-on-content-click="false"
-          content-class="k-tools-menu-content"
-          transition="slide-y-transition"
-        >
+        <v-menu v-model="toolsMenuOpen" offset-y left open-on-hover :open-delay="60" :close-delay="180"
+          :close-on-content-click="false" content-class="k-tools-menu-content" transition="slide-y-transition">
           <template v-slot:activator="{ on, attrs }">
-            <v-tab
-              v-bind="attrs"
-              v-on="on"
-              class="k-tools-tab"
-              :class="{ 'v-tab--active': isToolRoute }"
-              @click="toolsMenuOpen = !toolsMenuOpen"
-            >
+            <v-tab v-bind="attrs" v-on="on" class="k-tools-tab" :class="{ 'v-tab--active': isToolRoute }"
+              @click="toolsMenuOpen = !toolsMenuOpen">
               站内工具
               <v-icon small class="ml-1 k-tools-chevron" :class="{ 'is-open': toolsMenuOpen }">
                 {{ icons.chevronDown }}
@@ -45,18 +31,10 @@
             </div>
 
             <div class="k-tools-grid">
-              <button
-                v-for="tool in internalTools"
-                :key="tool.id"
-                type="button"
-                class="k-tool-tile"
-                :class="{ 'is-active': $route && $route.path === tool.path }"
-                @mouseenter="hoveredTool = tool"
-                @mouseleave="hoveredTool = null"
-                @focus="hoveredTool = tool"
-                @blur="hoveredTool = null"
-                @click="openTool(tool)"
-              >
+              <button v-for="tool in internalTools" :key="tool.id" type="button" class="k-tool-tile"
+                :class="{ 'is-active': $route && $route.path === tool.path }" @mouseenter="hoveredTool = tool"
+                @mouseleave="hoveredTool = null" @focus="hoveredTool = tool" @blur="hoveredTool = null"
+                @click="openTool(tool)">
                 <span class="k-tool-icon" :style="{ background: tool.bg, color: tool.color }">
                   <v-icon size="24" :color="tool.color">{{ tool.icon }}</v-icon>
                 </span>
@@ -83,10 +61,6 @@
         </v-tab>
       </v-tabs>
     </v-app-bar>
-    <div v-if="isOldDomain" class="link-tip">
-      <span>注意：本网站计划于2026年9月24日之后迁移至 </span>
-      <a href="https://anime.kuyoru.top/">https://anime.kuyoru.top/</a>
-    </div>
   </div>
 </template>
 
@@ -97,7 +71,6 @@ import { reportLinkClick } from '@/utils/analytics'
 export default {
   name: 'NavigationBar',
   data: () => ({
-    isOldDomain: location.host === 'anime.kuyoru.com',
     toolsMenuOpen: false,
     hoveredTool: null,
     icons: {
