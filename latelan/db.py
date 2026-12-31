@@ -89,6 +89,13 @@ def init_db() -> None:
                     engine TEXT NOT NULL DEFAULT '',
                     searched_at TEXT NOT NULL
                 );
+
+                CREATE TABLE IF NOT EXISTS calendar_holiday_cache (
+                    year INTEGER PRIMARY KEY,
+                    source TEXT NOT NULL DEFAULT '',
+                    data_json TEXT NOT NULL,
+                    fetched_at TEXT NOT NULL
+                );
                 """
             )
         _initialized = True
@@ -322,3 +329,36 @@ def get_recent_logs(limit: int = 30) -> dict:
         "clicks": [dict(r) for r in recent_clicks],
         "searches": [dict(r) for r in recent_searches],
     }
+
+
+def get_holiday_cache(year: int) -> dict | None:
+    with db_session() as conn:
+        row = conn.execute(
+            "SELECT year, source, data_json, fetched_at FROM calendar_holiday_cache WHERE year = ?",
+            (int(year),),
+        ).fetchone()
+    if row is None:
+        return None
+    return {
+        "year": int(row["year"]),
+        "source": row["source"],
+        "data_json": row["data_json"],
+        "fetched_at": row["fetched_at"],
+    }
+
+
+def save_holiday_cache(year: int, source: str, data_json: str) -> str:
+    now_iso = utc_now_iso()
+    with db_session() as conn:
+        conn.execute(
+            """
+            INSERT INTO calendar_holiday_cache (year, source, data_json, fetched_at)
+            VALUES (?, ?, ?, ?)
+            ON CONFLICT(year) DO UPDATE SET
+                source = excluded.source,
+                data_json = excluded.data_json,
+                fetched_at = excluded.fetched_at
+            """,
+            (int(year), source, data_json, now_iso),
+        )
+    return now_iso

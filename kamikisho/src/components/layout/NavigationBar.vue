@@ -65,7 +65,7 @@
 </template>
 
 <script>
-import { mdiCalculatorVariant, mdiChartBar, mdiChevronDown, mdiWaveform } from '@mdi/js'
+import { mdiCalculatorVariant, mdiCalendarMonth, mdiChartBar, mdiChevronDown, mdiWaveform } from '@mdi/js'
 import { reportLinkClick } from '@/utils/analytics'
 
 export default {
@@ -104,6 +104,15 @@ export default {
         icon: mdiCalculatorVariant,
         color: '#10b981',
         bg: 'rgba(16, 185, 129, 0.14)',
+      },
+      {
+        id: 'calendar',
+        name: '万年历',
+        desc: '全年 12 月总览、农历节气节日、法定休班高亮与日期差速算',
+        path: '/calendar',
+        icon: mdiCalendarMonth,
+        color: '#f59e0b',
+        bg: 'rgba(245, 158, 11, 0.14)',
       },
     ],
   }),

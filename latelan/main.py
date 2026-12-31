@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from db import (
+    get_holiday_cache,
     get_hot_searches,
     get_recent_logs,
     get_summary_stats,
@@ -23,6 +24,7 @@ from db import (
     record_click,
     record_search,
     record_visit,
+    save_holiday_cache,
 )
 
 
@@ -224,6 +226,128 @@ def get_rates(base: str = Query(default="JPY", min_length=3, max_length=3)):
             "fetched_at": fetched_at,
             "cached": False,
             "error": str(exc),
+        }
+
+
+_HOLIDAY_MISS_CACHE: dict[int, tuple[float, str]] = {}
+_HOLIDAY_MISS_TTL = 600.0
+
+
+def _fetch_china_holidays(year: int) -> tuple[dict[str, dict], str]:
+    errors = []
+
+    try:
+        data = _fetch_json(
+            f"https://cdn.jsdelivr.net/gh/NateScarlet/holiday-cn@master/{year}.json",
+            timeout=6.0,
+        )
+        raw_days = data.get("days")
+        if isinstance(raw_days, list) and raw_days:
+            days: dict[str, dict] = {}
+            for item in raw_days:
+                if not isinstance(item, dict):
+                    continue
+                date_str = str(item.get("date") or "").strip()
+                if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_str):
+                    continue
+                days[date_str] = {
+                    "isOffDay": bool(item.get("isOffDay")),
+                    "name": str(item.get("name") or "").strip(),
+                }
+            if days:
+                return days, "holiday-cn"
+        errors.append("holiday-cn: empty or invalid response")
+    except Exception as exc:
+        errors.append(f"holiday-cn: {exc}")
+
+    try:
+        data = _fetch_json(
+            f"https://timor.tech/api/holiday/year/{year}/",
+            timeout=6.0,
+        )
+        raw_holiday = data.get("holiday")
+        if data.get("code") == 0 and isinstance(raw_holiday, dict) and raw_holiday:
+            days = {}
+            for item in raw_holiday.values():
+                if not isinstance(item, dict):
+                    continue
+                date_str = str(item.get("date") or "").strip()
+                if not re.match(r"^\d{4}-\d{2}-\d{2}$", date_str):
+                    continue
+                days[date_str] = {
+                    "isOffDay": bool(item.get("holiday")),
+                    "name": str(item.get("name") or "").strip(),
+                }
+            if days:
+                return days, "timor.tech"
+        errors.append("timor.tech: empty or invalid response")
+    except Exception as exc:
+        errors.append(f"timor.tech: {exc}")
+
+    raise RuntimeError("; ".join(errors) or f"暂无 {year} 年法定节假日数据")
+
+
+@app.get("/api/calendar/holidays")
+def get_calendar_holidays(
+    year: int = Query(..., ge=1900, le=2100),
+    refresh: bool = Query(default=False),
+):
+    if not refresh:
+        cached = get_holiday_cache(year)
+        if cached:
+            try:
+                days = json.loads(cached["data_json"])
+                if isinstance(days, dict) and days:
+                    return {
+                        "ok": True,
+                        "year": year,
+                        "days": days,
+                        "source": cached["source"],
+                        "fetched_at": cached["fetched_at"],
+                        "cached": True,
+                    }
+            except Exception:
+                pass
+
+        miss = _HOLIDAY_MISS_CACHE.get(year)
+        if miss and (time.time() - miss[0]) < _HOLIDAY_MISS_TTL:
+            return {
+                "ok": False,
+                "year": year,
+                "days": {},
+                "source": "",
+                "fetched_at": "",
+                "cached": True,
+                "error": miss[1],
+            }
+
+    try:
+        days, source = _fetch_china_holidays(year)
+        fetched_at = save_holiday_cache(
+            year=year,
+            source=source,
+            data_json=json.dumps(days, ensure_ascii=False),
+        )
+        _HOLIDAY_MISS_CACHE.pop(year, None)
+        return {
+            "ok": True,
+            "year": year,
+            "days": days,
+            "source": source,
+            "fetched_at": fetched_at,
+            "cached": False,
+        }
+    except Exception as exc:
+        err_msg = str(exc)
+        _HOLIDAY_MISS_CACHE[year] = (time.time(), err_msg)
+        return {
+            "ok": False,
+            "year": year,
+            "days": {},
+            "source": "",
+            "fetched_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+            "cached": False,
+            "error": err_msg,
         }
 
 

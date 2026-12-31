@@ -112,3 +112,11 @@ export async function fetchExchangeRates(base = 'JPY') {
   }
   return res.json()
 }
+
+export async function fetchCalendarHolidays(year) {
+  const res = await fetch(apiUrl(`/api/calendar/holidays?year=${encodeURIComponent(year)}`))
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status}`)
+  }
+  return res.json()
+}
