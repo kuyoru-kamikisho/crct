@@ -1,9 +1,9 @@
 <template>
   <section id="section2" @dblclick.stop="db">
-    <v-sheet color="transparent" class="k-site-box-class k-relative" v-for="(topic,index) in site" :key="index">
+    <v-sheet color="transparent" class="k-site-box-class k-relative" v-for="(topic, index) in site" :key="index">
 
       <a :id="topic.title" class="k-absolute k-element-penetrate"
-         style="height: 10px;width: 10px;background-color: red;bottom: 250px;visibility: hidden"> </a>
+        style="height: 10px;width: 10px;background-color: red;bottom: 250px;visibility: hidden"> </a>
 
       <a class="k-a-title k-cursor-default">
         <div class="k-title-icon"></div>
@@ -11,18 +11,13 @@
       </a>
 
       <v-sheet color="transparent" class="k-items">
-        <a
-          class="k-link-item k-relative k-a-hover"
-          v-for="(sl,i) in topic.List"
-          :href="sl.link"
-          :key="i"
-          @click="onLinkClick(topic.title, sl)"
-        >
+        <a class="k-link-item k-relative k-a-hover" v-for="(sl, i) in topic.List" :href="sl.link" :key="i"
+          @click="onLinkClick(topic.title, sl)">
           <div class="k-div k-relative">
             <p class="k-absolute k-left-0 k-top-0 k-p k-p-common"></p>
             <span class="k-link-text k-link-text-common">{{ sl.name }}</span>
-            <i :class="'k-absolute k-top-0 k-i-left k-'+sl.area"></i>
-            <i :class="'k-absolute k-top-0 k-i-right k-'+sl.area"></i>
+            <i :class="'k-absolute k-top-0 k-i-left k-' + sl.area"></i>
+            <i :class="'k-absolute k-top-0 k-i-right k-' + sl.area"></i>
           </div>
         </a>
       </v-sheet>
@@ -42,124 +37,122 @@ export default {
 
   data: () => ({
     site:
-        [
-          {
-            title: "动漫/漫画",
-            List: [
-              {name: "哔哩哔哩", link: "https://www.bilibili.com/", area: "g"},
-              {name: "樱之空", link: "https://skr.skr2.cc:666/", area: "g"},
-              {name: "AGE动漫", link: "http://www.age.tv/", area: "g"},
-              {name: "MX动漫", link: "https://www.mxdm6.fans/", area: "b"},
-              {name: "咕咕番", link: "https://www.gugu3.com/", area: "g"},
-              {name: "NyaFun", link: "https://www.nyafun.org/", area: "b"},
-              {name: "樱花动漫", link: "https://www.yinhuadm.vip/", area: "b"},
-              {name: "爱恋动漫BT", link: "https://www.kisssub.org/", area: "b"},
-              {name: "girigiri", link: "https://girigirilove.top/", area: "r"},
-              {name: "omoFun", link: "https://www.omofun.in/", area: "b"},
-              {name: "奇奇动漫", link: "https://www.qiqidongman.com/", area: "g"},
-              {name: "Hanime1", link: "https://hanime1.me/", area: "r"},
-              {name: "Kemono", link: "https://kemono.party/", area: "r"},
-              {name: "NHentai", link: "https://nhentai.net/", area: "r"},
-              {name: "漫画柜", link: "https://www.manhuagui.com/", area: "b"},
-              {name: "jump+", link: "https://shonenjumpplus.com/", area: "r"},
-              {name: "古风漫画网", link: "https://www.123gf.com/", area: "g"},
-              {name: "E-hentai", link: "https://e-hentai.org/", area: "r"},
-              {name: "18comic", link: "https://18comic.vip/", area: "r"},
-              {name: "ACG盒子", link: "https://www.acgbox.link/", area: "g"},
-            ],
-          },
-          {
-            title: "AI工具",
-            List: [
-              {name: "ChatGPT", link: "https://chatgpt.com/", area: "r"},
-              {name: "Gemini", link: "https://gemini.google.com/", area: "r"},
-              {name: "DeepSeek", link: "https://chat.deepseek.com/", area: "g"},
-              {name: "豆包", link: "https://www.doubao.com/", area: "g"},
-              {name: "Grok", link: "https://grok.com/", area: "r"},
-              {name: "Perplexity", link: "https://www.perplexity.ai/", area: "r"},
-              {name: "Kimi", link: "https://www.kimi.com/", area: "g"},
-              {name: "通义千问", link: "https://www.qianwen.com/", area: "g"},
-              {name: "腾讯元宝", link: "https://yuanbao.tencent.com/", area: "g"},
-              {name: "NotebookLM", link: "https://notebooklm.google.com/", area: "r"},
-              {name: "Midjourney", link: "https://www.midjourney.com/", area: "r"},
-              {name: "即梦AI", link: "https://jimeng.jianying.com/", area: "g"},
-              {name: "可灵AI", link: "https://klingai.com/", area: "g"},
-              {name: "Cursor", link: "https://www.cursor.com/", area: "b"},
-              {name: "Runway", link: "https://runwayml.com/", area: "r"},
-              {name: "Suno", link: "https://suno.com/", area: "r"},
-              {name: "智谱清言", link: "https://chatglm.cn/", area: "g"},
-              {name: "秘塔搜索", link: "https://metaso.cn/", area: "g"},
-              {name: "LiblibAI", link: "https://www.liblib.art/", area: "g"},
-              {name: "文心一言", link: "https://yiyan.baidu.com/", area: "g"},
-            ],
-          },
-          {
-            title: "创作",
-            List: [
-              {name: "Pixiv", link: "https://www.pixiv.net/", area: "r"},
-              {name: "Fanbox", link: "https://www.fanbox.cc/", area: "r"},
-              {name: "Pinterest", link: "https://www.pinterest.jp/", area: "r"},
-              {name: "花瓣", link: "https://huaban.com/", area: "g"},
-              {name: "Lofter", link: "https://www.lofter.com/", area: "g"},
-              {name: "米画师", link: "https://www.mihuashi.com/", area: "g"},
-              {name: "Yand.re", link: "https://yande.re/post", area: "r"},
-              {name: "模之屋", link: "https://www.aplaybox.com/", area: "g"},
-              {name: "香蕉网", link: "https://gamebanana.com/", area: "b"},
-              {name: "BOOTH", link: "https://booth.pm/", area: "r"},
-              {name: "BowlRoll", link: "https://bowlroll.net/", area: "r"},
-              {name: "Sketchfab", link: "https://sketchfab.com/", area: "b"},
-              {name: "Poly Haven", link: "https://polyhaven.com/", area: "b"},
-              {name: "爱给网", link: "https://www.aigei.com/", area: "g"},
-              {name: "CGTrader", link: "https://www.cgtrader.com/", area: "b"},
-            ],
-          },
-          {
-            title: "社区",
-            List: [
-              {name: "微博", link: "https://weibo.com/", area: "r"},
-              {name: "米游社", link: "https://bbs.mihoyo.com/", area: "g"},
-              {name: "推特-X", link: "https://x.com/", area: "b"},
-              {name: "OpenBase", link: "https://openbase.com/", area: "b"},
-              {name: "Github", link: "https://github.com/", area: "b"},
-              {name: "reddit", link: "https://www.reddit.com/", area: "b"},
-            ],
-          },
-          {
-            title: "工具",
-            List: [
-              {name: "Convertio", link: "https://convertio.co/zh/", area: "b"},
-              {name: "Forex", link: "https://www.xe.com/zh-CN/", area: "g"},
-              {name: "百度翻译", link: "https://fanyi.baidu.com/", area: "g"},
-              {name: "谷歌翻译", link: "https://translate.google.cn/", area: "g"},
-              {name: "沪江小D", link: "https://dict.hjenglish.com/", area: "g"},
-              {name: "谷歌邮箱", link: "https://mail.google.com/", area: "b"},
-              {name: "QQ邮箱", link: "https://mail.qq.com/", area: "g"},
-              {name: "百度网盘", link: "https://pan.baidu.com/", area: "g"},
-              {name: "谷歌云盘", link: "https://drive.google.com/", area: "b"},
-              {name: "Font1001", link: "https://www.1001fonts.com/", area: "b"},
-            ],
-          },
-          {
-            title: "编程",
-            List: [
-              {name: "腾讯云", link: "https://cloud.tencent.com/", area: "g"},
-              {name: "转义字符表", link: "https://tool.oschina.net/commons?type=2", area: "g"},
-              {name: "ASCII码表", link: "https://tool.oschina.net/commons?type=4", area: "g"},
-              {name: "正则表达式", link: "https://c.runoob.com/", area: "g"},
-              {name: "Clippy", link: "https://bennettfeely.com/clippy/", area: "b"},
-              {name: "Cubic", link: "https://cubic-bezier.com/", area: "b"},
-              {name: "Namesilo", link: "https://www.namesilo.com/", area: "g"},
-              {name: "CloudFlare", link: "https://dash.cloudflare.com/", area: "b"},
-              {name: "Github代理", link: "https://ghproxy.com/", area: "g"},
-              {name: "Gradients", link: "https://uigradients.com/", area: "r"},
-              {name: "IconFont", link: "https://www.iconfont.cn/", area: "g"},
-              {name: "Maven仓库", link: "https://mvnrepository.com/", area: "b"},
-              {name: "Yarn仓库", link: "https://yarnpkg.com/", area: "b"},
-              {name: "Npm仓库", link: "https://www.npmjs.com/", area: "b"},
-              {name: "Java doc", link: "https://docs.oracle.com/en/java/javase/18/docs/api/index.html", area: "g"},
-            ],
-          },
-        ],
+      [
+        {
+          title: "动漫/漫画",
+          List: [
+            { name: "哔哩哔哩", link: "https://www.bilibili.com/", area: "g" },
+            { name: "樱之空", link: "https://skr.skr2.cc:666/", area: "g" },
+            { name: "AGE动漫", link: "http://www.age.tv/", area: "g" },
+            { name: "MX动漫", link: "https://www.mxfuns.com/", area: "b" },
+            { name: "AnimeX", link: "https://animex.wang/", area: "g" },
+            { name: "樱花动漫", link: "https://www.yinhuadm.me", area: "b" },
+            { name: "爱恋动漫BT", link: "https://www.kisssub.org/", area: "b" },
+            { name: "girigiri", link: "https://ani.girigirilove.com/home", area: "r" },
+            { name: "omoFun", link: "https://www.omofun.in/", area: "b" },
+            { name: "奇奇动漫", link: "https://www.qiqidongman-top.lol/", area: "g" },
+            { name: "Hanime1", link: "https://hanime1.me/", area: "r" },
+            { name: "Kemono", link: "https://kemono.party/", area: "r" },
+            { name: "NHentai", link: "https://nhentai.net/", area: "r" },
+            { name: "漫画柜", link: "https://www.manhuagui.com/", area: "b" },
+            { name: "jump+", link: "https://shonenjumpplus.com/", area: "r" },
+            { name: "古风漫画网", link: "https://www.123gf.com/", area: "g" },
+            { name: "E-hentai", link: "https://e-hentai.org/", area: "r" },
+            { name: "18comic", link: "https://18comic.vip/", area: "r" },
+            { name: "ACG盒子", link: "https://www.acgbox.link/", area: "g" },
+          ],
+        },
+        {
+          title: "AI工具",
+          List: [
+            { name: "ChatGPT", link: "https://chatgpt.com/", area: "r" },
+            { name: "Gemini", link: "https://gemini.google.com/", area: "r" },
+            { name: "DeepSeek", link: "https://chat.deepseek.com/", area: "g" },
+            { name: "豆包", link: "https://www.doubao.com/", area: "g" },
+            { name: "Grok", link: "https://grok.com/", area: "r" },
+            { name: "Perplexity", link: "https://www.perplexity.ai/", area: "r" },
+            { name: "Kimi", link: "https://www.kimi.com/", area: "g" },
+            { name: "通义千问", link: "https://www.qianwen.com/", area: "g" },
+            { name: "腾讯元宝", link: "https://yuanbao.tencent.com/", area: "g" },
+            { name: "NotebookLM", link: "https://notebooklm.google.com/", area: "r" },
+            { name: "Midjourney", link: "https://www.midjourney.com/", area: "r" },
+            { name: "即梦AI", link: "https://jimeng.jianying.com/", area: "g" },
+            { name: "可灵AI", link: "https://klingai.com/", area: "g" },
+            { name: "Cursor", link: "https://www.cursor.com/", area: "b" },
+            { name: "Runway", link: "https://runwayml.com/", area: "r" },
+            { name: "Suno", link: "https://suno.com/", area: "r" },
+            { name: "智谱清言", link: "https://chatglm.cn/", area: "g" },
+            { name: "秘塔搜索", link: "https://metaso.cn/", area: "g" },
+            { name: "LiblibAI", link: "https://www.liblib.art/", area: "g" },
+            { name: "文心一言", link: "https://yiyan.baidu.com/", area: "g" },
+          ],
+        },
+        {
+          title: "创作",
+          List: [
+            { name: "Pixiv", link: "https://www.pixiv.net/", area: "r" },
+            { name: "Fanbox", link: "https://www.fanbox.cc/", area: "r" },
+            { name: "Pinterest", link: "https://www.pinterest.jp/", area: "r" },
+            { name: "花瓣", link: "https://huaban.com/", area: "g" },
+            { name: "Lofter", link: "https://www.lofter.com/", area: "g" },
+            { name: "米画师", link: "https://www.mihuashi.com/", area: "g" },
+            { name: "Yand.re", link: "https://yande.re/post", area: "r" },
+            { name: "模之屋", link: "https://www.aplaybox.com/", area: "g" },
+            { name: "香蕉网", link: "https://gamebanana.com/", area: "b" },
+            { name: "BOOTH", link: "https://booth.pm/", area: "r" },
+            { name: "BowlRoll", link: "https://bowlroll.net/", area: "r" },
+            { name: "Sketchfab", link: "https://sketchfab.com/", area: "b" },
+            { name: "Poly Haven", link: "https://polyhaven.com/", area: "b" },
+            { name: "爱给网", link: "https://www.aigei.com/", area: "g" },
+            { name: "CGTrader", link: "https://www.cgtrader.com/", area: "b" },
+          ],
+        },
+        {
+          title: "社区",
+          List: [
+            { name: "微博", link: "https://weibo.com/", area: "r" },
+            { name: "米游社", link: "https://bbs.mihoyo.com/", area: "g" },
+            { name: "推特-X", link: "https://x.com/", area: "b" },
+            { name: "OpenBase", link: "https://openbase.com/", area: "b" },
+            { name: "Github", link: "https://github.com/", area: "b" },
+            { name: "reddit", link: "https://www.reddit.com/", area: "b" },
+          ],
+        },
+        {
+          title: "工具",
+          List: [
+            { name: "Convertio", link: "https://convertio.co/zh/", area: "b" },
+            { name: "Forex", link: "https://www.xe.com/zh-CN/", area: "g" },
+            { name: "百度翻译", link: "https://fanyi.baidu.com/", area: "g" },
+            { name: "谷歌翻译", link: "https://translate.google.cn/", area: "g" },
+            { name: "谷歌邮箱", link: "https://mail.google.com/", area: "b" },
+            { name: "QQ邮箱", link: "https://mail.qq.com/", area: "g" },
+            { name: "百度网盘", link: "https://pan.baidu.com/", area: "g" },
+            { name: "谷歌云盘", link: "https://drive.google.com/", area: "b" },
+            { name: "Font1001", link: "https://www.1001fonts.com/", area: "b" },
+          ],
+        },
+        {
+          title: "编程",
+          List: [
+            { name: "腾讯云", link: "https://cloud.tencent.com/", area: "g" },
+            { name: "转义字符表", link: "https://tool.oschina.net/commons?type=2", area: "g" },
+            { name: "ASCII码表", link: "https://tool.oschina.net/commons?type=4", area: "g" },
+            { name: "正则表达式", link: "https://c.runoob.com/", area: "g" },
+            { name: "Clippy", link: "https://bennettfeely.com/clippy/", area: "b" },
+            { name: "Cubic", link: "https://cubic-bezier.com/", area: "b" },
+            { name: "Namesilo", link: "https://www.namesilo.com/", area: "g" },
+            { name: "CloudFlare", link: "https://dash.cloudflare.com/", area: "b" },
+            { name: "Github代理", link: "https://ghproxy.com/", area: "g" },
+            { name: "Gradients", link: "https://uigradients.com/", area: "r" },
+            { name: "IconFont", link: "https://www.iconfont.cn/", area: "g" },
+            { name: "Maven仓库", link: "https://mvnrepository.com/", area: "b" },
+            { name: "Yarn仓库", link: "https://yarnpkg.com/", area: "b" },
+            { name: "Npm仓库", link: "https://www.npmjs.com/", area: "b" },
+            { name: "Java doc", link: "https://docs.oracle.com/en/java/javase/18/docs/api/index.html", area: "g" },
+          ],
+        },
+      ],
   }),
   methods: {
     onLinkClick(category, sl) {
