@@ -121,12 +121,12 @@ export default {
         {
           title: "工具",
           List: [
+            { name: "谷歌邮箱", link: "https://mail.google.com/", area: "b" },
+            { name: "QQ邮箱", link: "https://mail.qq.com/", area: "g" },
             { name: "Convertio", link: "https://convertio.co/zh/", area: "b" },
             { name: "Forex", link: "https://www.xe.com/zh-CN/", area: "g" },
             { name: "百度翻译", link: "https://fanyi.baidu.com/", area: "g" },
             { name: "谷歌翻译", link: "https://translate.google.cn/", area: "g" },
-            { name: "谷歌邮箱", link: "https://mail.google.com/", area: "b" },
-            { name: "QQ邮箱", link: "https://mail.qq.com/", area: "g" },
             { name: "百度网盘", link: "https://pan.baidu.com/", area: "g" },
             { name: "谷歌云盘", link: "https://drive.google.com/", area: "b" },
             { name: "Font1001", link: "https://www.1001fonts.com/", area: "b" },
